@@ -1,0 +1,278 @@
+{
+  "events": [
+    {
+      "code": "HPL",
+      "meaningEN": "Hook Preloaded Trailer"
+    },
+    {
+      "code": "LUL",
+      "meaningEN": "Live Unload"
+    },
+    {
+      "code": "DMT",
+      "meaningEN": "Drop Empty Trailer"
+    },
+    {
+      "code": "LLD",
+      "meaningEN": "Live Load"
+    },
+    {
+      "code": "DRL",
+      "meaningEN": "Final Drop Loaded Trailer"
+    },
+    {
+      "code": "EBT",
+      "meaningEN": "End Bobtail (tractor without trailer)"
+    },
+    {
+      "code": "BBT",
+      "meaningEN": "Begin Bobtail (tractor without trailer)"
+    },
+    {
+      "code": "HLT",
+      "meaningEN": "Hook Loaded Trailer"
+    },
+    {
+      "code": "DLT",
+      "meaningEN": "Drop Loaded Trailer"
+    },
+    {
+      "code": "RTP",
+      "meaningEN": "Route Point / waypoint"
+    },
+    {
+      "code": "HMT",
+      "meaningEN": "Hook Empty Trailer"
+    },
+    {
+      "code": "XDU",
+      "meaningEN": "Cross‑dock unloading / Transfer Unload"
+    },
+    {
+      "code": "EMT",
+      "meaningEN": "End Empty (tractor with empty trailer)"
+    },
+    {
+      "code": "XDL",
+      "meaningEN": "Cross‑dock loading / Transfer Load"
+    },
+    {
+      "code": "BMT",
+      "meaningEN": "Begin Empty (tractor with empty trailer)"
+    }
+  ],
+  "types": [
+    {
+      "code": "STRTRU",
+      "descriptionEN": "Carrier Truck"
+    },
+    {
+      "code": "TRC",
+      "descriptionEN": "Truck"
+    }
+  ],
+  "brands": [
+    {
+      "code": "DEP",
+      "description": "Carrefour Warehouse"
+    },
+    {
+      "code": "CMI",
+      "description": "Carrefour Market Integré"
+    },
+    {
+      "code": "PLA",
+      "description": "Carrefour Hypermarket"
+    },
+    {
+      "code": "HYP",
+      "description": "Carrefour Hypermarket"
+    },
+    {
+      "code": "CMF",
+      "description": "Carrefour Market Franchise"
+    },
+    {
+      "code": "EXP",
+      "description": "Carrefour Express"
+    },
+    {
+      "code": "OTH",
+      "description": "Others"
+    },
+    {
+      "code": "B2B",
+      "description": "Business-to-Business"
+    },
+    {
+      "code": "ROB",
+      "description": "Rob Premium Store"
+    }
+  ],
+  "codes": [
+    {
+      "code": "NFD",
+      "meaningEN": "Non‑food"
+    },
+    {
+      "code": "FRS",
+      "meaningEN": "Standard fresh delivery"
+    },
+    {
+      "code": "VIF",
+      "meaningEN": "Return of empty containers with fresh goods"
+    },
+    {
+      "code": "RMF",
+      "meaningEN": "Fresh goods return"
+    },
+    {
+      "code": "SOLO",
+      "meaningEN": "Solo truck transfer (no trailer)"
+    },
+    {
+      "code": "CFS",
+      "meaningEN": "Combined fresh & dry delivery (from fresh depot)"
+    },
+    {
+      "code": "SEC",
+      "meaningEN": "Dry goods delivery (FMCG)"
+    },
+    {
+      "code": "VID",
+      "meaningEN": "Empty container pick‑up"
+    },
+    {
+      "code": "RVE",
+      "meaningEN": "Extra empty container return"
+    },
+    {
+      "code": "REM",
+      "meaningEN": "Empty trailer transport"
+    },
+    {
+      "code": "BHS",
+      "meaningEN": "Dry goods backhauling"
+    },
+    {
+      "code": "BHN",
+      "meaningEN": "Non‑food backhauling"
+    },
+    {
+      "code": "BHV",
+      "meaningEN": "Backhaul empty kegs/bottles (mainly breweries)"
+    },
+    {
+      "code": "TFN",
+      "meaningEN": "Non‑food transfers"
+    },
+    {
+      "code": "PSS",
+      "meaningEN": "Fish delivery when specifically identified"
+    },
+    {
+      "code": "BHG",
+      "meaningEN": "Fresh goods backhauling"
+    },
+    {
+      "code": "CCT",
+      "meaningEN": "Fresh pre‑delivery"
+    },
+    {
+      "code": "RVI",
+      "meaningEN": "Totes / bins"
+    },
+    {
+      "code": "RPA",
+      "meaningEN": "Pallets"
+    },
+    {
+      "code": "BHP",
+      "meaningEN": "Pallet transfer to Zeebrugge"
+    },
+    {
+      "code": "RMS",
+      "meaningEN": "Dry goods return (FMCG)"
+    },
+    {
+      "code": "PSC",
+      "meaningEN": "FMCG promotion"
+    },
+    {
+      "code": "RMN",
+      "meaningEN": "Non‑food return"
+    },
+    {
+      "code": "TFS",
+      "meaningEN": "Dry goods transfers"
+    },
+    {
+      "code": "BHM",
+      "meaningEN": "Returns to suppliers"
+    },
+    {
+      "code": "PAT",
+      "meaningEN": "Pastry / bakery products"
+    },
+    {
+      "code": "VIN",
+      "meaningEN": "Wine & alcohol (specifically identified)"
+    },
+    {
+      "code": "BCH",
+      "meaningEN": "Emergency shipment due to delivery/receiving issue"
+    },
+    {
+      "code": "PVI",
+      "meaningEN": "Wine & alcohol promo (specifically identified)"
+    },
+    {
+      "code": "TFF",
+      "meaningEN": "Fresh goods transfers"
+    },
+    {
+      "code": "UNKNOWN",
+      "meaningEN": "Unknown"
+    }
+  ],
+  "units": [
+    {
+      "code": "EUP",
+      "descriptionEN": "Standard European pallet (1200×800 mm) used for European pallet shipments"
+    },
+    {
+      "code": "PLT",
+      "descriptionEN": "Generic pallet loading unit (Euro or other type)"
+    },
+    {
+      "code": "ECH",
+      "descriptionEN": "Individual shipping unit, usually a cardboard box"
+    },
+    {
+      "code": "GCH",
+      "descriptionEN": "Large shipment unit, big crate or large box"
+    },
+    {
+      "code": "MCH",
+      "descriptionEN": "Medium-sized shipment unit, box or crate"
+    },
+    {
+      "code": "BAK",
+      "descriptionEN": "Logistics bin (usually plastic), often reusable"
+    },
+    {
+      "code": "NAV",
+      "descriptionEN": "Shuttle container used for returnable loop logistics"
+    }
+  ],
+  "editors": [
+    {
+      "code": "JOST",
+      "description": "Transporter : JOST"
+    },
+    {
+      "code": "DISTRILOG",
+      "description": "Transportter : Distrilog"
+    }
+  ]
+}

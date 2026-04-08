@@ -1,0 +1,8 @@
+Unités,Signification (FR),Description (FR),Signification (EN),Description (EN)
+EUP,Euro-palette,"Palette Europe standard (1200×800 mm), utilisée pour les expéditions palettes Europe",Euro pallet,Standard European pallet (1200×800 mm) used for European pallet shipments
+PLT,Palette,"Unité de chargement palette, type générique (Europe ou autre)",Pallet,Generic pallet loading unit (Euro or other type)
+ECH,Colis unitaire / Échelon,"Unité d’envoi individuelle, généralement un carton",Single parcel / Unit,"Individual shipping unit, usually a cardboard box"
+GCH,Grande caisse / Grand colis,"Colis volumineux, grosse caisse ou grand carton",Large crate / Large parcel,"Large shipment unit, big crate or large box"
+MCH,Moyenne caisse / Moyen colis,"Unité de taille moyenne, carton ou caisse",Medium crate / Medium parcel,"Medium-sized shipment unit, box or crate"
+BAK,Bac,"Bac logistique (plastique), souvent réutilisable",Tote / Bin / Plastic container,"Logistics bin (usually plastic), often reusable"
+NAV,Navette,Bac ou conteneur navette pour flux retour ou rotation,Shuttle box / Returnable tote,Shuttle container used for returnable loop logistics

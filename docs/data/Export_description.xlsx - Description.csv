@@ -1,0 +1,26 @@
+Description FR,Description EN,Short description,Table
+Groupe,Group,not used,No
+Move,Move,Internal ID for one trip,No
+Trip,Trip,Alternative ID for one trip,No
+Order,Order,Transport order,No
+Séq.,Sequence,the sequence in which the trip is executed,No
+Evénement,Event,Typology of transport movements see table Events,Yes
+Client,Client,Internal supplier IDs for backhaul pickups.,No
+Code,Code,Internal reference of transport types,Yes
+Pièces,Pieces,Quantities to transport,No
+Unités,Units,Units to transport,Yes
+Dépôt,Warehouse,location (pick-up and delivery),No
+Enseigne,Brand,Store Brand,Yes
+Tracteur,Truck,Unique Transport Asset (Trailer / Carrier Trailer) - ID TMS,No
+Editeur,Editor,Transporter Logistic Partner,Yes
+Type,Type,Truck type used for the route,Yes
+Remorque,Trailer,Unique Transport Asset (Trailer / Carrier Trailer) - Alphanumeric,No
+LBR,Loading Ramp,The route is delivered with a trailer equiped with a Loading ramp (1),Yes
+Arrivée,Arrival time,Arrival time,No
+Départ,Departure time,Departure time,No
+KM,Kilometers,Planned Kilometers,No
+KM réèl,Real kilometers,Effective Kilometers,No
+Cond. standard,Standard condition,Standard Driving time,No
+Cond. réèlle,Real conditions,real Driving time,No
+Act. standard,Act. Standard,Standard Dwell Time,No
+Act. réèlle,Act. Real,Real Dwell Time,No

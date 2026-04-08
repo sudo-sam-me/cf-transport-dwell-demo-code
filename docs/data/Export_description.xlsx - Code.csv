@@ -1,0 +1,32 @@
+Code,Signification (FR),Meaning (EN)
+NFD,Non Food,Non‑food
+FRS,Livraison Frais Normale,Standard fresh delivery
+VIF,reprise vidange avec le frais,Return of empty containers with fresh goods
+RMF,Retour frais,Fresh goods return
+SOLO,Transfer of a Solo Truck (without trailer),Solo truck transfer (no trailer)
+CFS,Livraison Frais et Sec combinée depuis le frais,Combined fresh & dry delivery (from fresh depot)
+SEC,"Livraison Produits Secs (PGC, Produits Grande consommation)",Dry goods delivery (FMCG)
+VID,reprise vidange,Empty container pick‑up
+RVE,retour vidange Extra,Extra empty container return
+REM,transport de remorque vide,Empty trailer transport
+BHS,Backhauling Sec,Dry goods backhauling
+BHN,Backhauling Non food,Non‑food backhauling
+BHV,Backhauling vidanges surtout pour les brasseurs,Backhaul empty kegs/bottles (mainly breweries)
+TFN,Transferts Non Food,Non‑food transfers
+PSS,poisson si spécifiquement identifié,Fish delivery when specifically identified
+BHG,Backhauling Frais,Fresh goods backhauling
+CCT,Pré-livraison Frais,Fresh pre‑delivery
+RVI,Bacs,Totes / bins
+RPA,Palettes,Pallets
+BHP,Apport de Palettes vers Zeebrugge,Pallet transfer to Zeebrugge
+RMS,Retour Sec (PGC),Dry goods return (FMCG)
+PSC,Promo PGC,FMCG promotion
+RMN,Retour Non Food,Non‑food return
+TFS,Transferts Sec,Dry goods transfers
+BHM,Retour de marchandises vers les fournisseurs,Returns to suppliers
+PAT,Patisserie,Pastry / bakery products
+VIN,Vins et alcool spécifiquement identifié,Wine & alcohol (specifically identified)
+BCH,Dépannages pour problèmes de réception / re-livraison,Emergency shipment due to delivery/receiving issue
+PVI,Promo Vin et alcool spécifiquement identifiée,Wine & alcohol promo (specifically identified)
+TFF,Transferts Frais,Fresh goods transfers
+UNKNOWN,Unknown,Unknown

@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JIRA Screen Map — Dwell Time Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0c0c0e;
+    --surface: #16161a;
+    --border: #2a2a30;
+    --text: #e8e8ec;
+    --text-muted: #8888a0;
+    --accent-a: #ff6b6b;
+    --accent-b: #ffd93d;
+    --accent-c: #6bcb77;
+    --accent-d: #4d96ff;
+    --accent-e: #c084fc;
+    --accent-f: #f472b6;
+    --accent-g: #22d3ee;
+    --accent-h: #fb923c;
+    --frame: #3a3a44;
+    --jira: #2684ff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 40px;
+    min-height: 100vh;
+  }
+
+  h1 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+  .subtitle {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+    max-width: 720px;
+    line-height: 1.6;
+  }
+  .subtitle strong { color: var(--text); }
+
+  /* ---- Screen wireframe ---- */
+  .screen-map {
+    display: grid;
+    grid-template-columns: 200px 1fr 52px;
+    grid-template-rows: 52px 1fr 48px;
+    gap: 3px;
+    width: 100%;
+    max-width: 1140px;
+    height: 920px;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--border);
+    margin-bottom: 40px;
+  }
+
+  .zone {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 10px;
+    transition: filter 0.2s;
+  }
+  .zone:hover { filter: brightness(1.25); z-index: 5; }
+
+  .zone-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    border-radius: 4px;
+    padding: 2px 8px;
+    margin-bottom: 3px;
+  }
+  .zone-name {
+    font-size: 11px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.35;
+  }
+  .zone-desc {
+    font-size: 9px;
+    color: rgba(255,255,255,0.45);
+    margin-top: 2px;
+  }
+
+  .jira-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    justify-content: center;
+    margin-top: 4px;
+  }
+  .jira-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 600;
+    background: rgba(38,132,255,0.25);
+    color: #7cb8ff;
+    border: 1px solid rgba(38,132,255,0.35);
+    border-radius: 3px;
+    padding: 1px 5px;
+    white-space: nowrap;
+  }
+
+  /* Frame zones */
+  .sidebar {
+    grid-row: 1 / 4;
+    grid-column: 1;
+    background: #1c1c22;
+    border-right: 2px dashed var(--frame);
+  }
+  .header {
+    grid-row: 1;
+    grid-column: 2;
+    background: #1c1c22;
+    flex-direction: row;
+    gap: 10px;
+    border-bottom: 2px dashed var(--frame);
+  }
+  .right-rail {
+    grid-row: 1 / 4;
+    grid-column: 3;
+    background: #1c1c22;
+    border-left: 2px dashed var(--frame);
+    writing-mode: vertical-rl;
+  }
+  .footer-zone {
+    grid-row: 3;
+    grid-column: 2;
+    background: #1c1c22;
+    flex-direction: row;
+    gap: 10px;
+    border-top: 2px dashed var(--frame);
+  }
+
+  /* Main content area */
+  .main-content {
+    grid-row: 2;
+    grid-column: 2;
+    background: var(--surface);
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    overflow: hidden;
+  }
+
+  .content-zone {
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 10px 10px;
+    position: relative;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: 2px solid transparent;
+  }
+  .content-zone:hover {
+    filter: brightness(1.15);
+    border-color: rgba(255,255,255,0.25) !important;
+  }
+  .content-zone .zone-label {
+    font-size: 13px;
+    padding: 3px 10px;
+    margin-bottom: 4px;
+  }
+
+  .zone-a { background: rgba(255,107,107,0.13); border-color: rgba(255,107,107,0.25); flex: 0 0 62px; }
+  .zone-a .zone-label { background: var(--accent-a); color: #000; }
+  .zone-b { background: rgba(255,217,61,0.10); border-color: rgba(255,217,61,0.22); flex: 0 0 68px; }
+  .zone-b .zone-label { background: var(--accent-b); color: #000; }
+  .zone-c { background: rgba(107,203,119,0.10); border-color: rgba(107,203,119,0.22); flex: 1 1 120px; }
+  .zone-c .zone-label { background: var(--accent-c); color: #000; }
+
+  .detail-section {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    border: 2px dashed rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 6px;
+    position: relative;
+  }
+  .detail-badge {
+    position: absolute;
+    top: -10px;
+    left: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    background: var(--surface);
+    color: var(--text-muted);
+    padding: 2px 10px;
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.08);
+    letter-spacing: 0.3px;
+  }
+
+  .zone-d { background: rgba(77,150,255,0.10); border-color: rgba(77,150,255,0.22); flex: 0 0 60px; }
+  .zone-d .zone-label { background: var(--accent-d); color: #000; }
+  .zone-ef-row { display: flex; gap: 5px; flex: 0 0 86px; }
+  .zone-e { background: rgba(192,132,252,0.10); border-color: rgba(192,132,252,0.22); flex: 1; }
+  .zone-e .zone-label { background: var(--accent-e); color: #000; }
+  .zone-f { background: rgba(244,114,182,0.10); border-color: rgba(244,114,182,0.22); flex: 1; }
+  .zone-f .zone-label { background: var(--accent-f); color: #000; }
+  .zone-g { background: rgba(34,211,238,0.10); border-color: rgba(34,211,238,0.22); flex: 1 1 80px; }
+  .zone-g .zone-label { background: var(--accent-g); color: #000; }
+  .zone-h { background: rgba(251,146,60,0.10); border-color: rgba(251,146,60,0.22); flex: 0 0 66px; }
+  .zone-h .zone-label { background: var(--accent-h); color: #000; }
+
+  /* ---- Legend table ---- */
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin: 36px 0 14px;
+  }
+  .legend {
+    max-width: 1140px;
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+    font-size: 13px;
+  }
+  .legend th {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 2px solid var(--border);
+  }
+  .legend td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .legend tr:last-child td { border-bottom: none; }
+  .legend tr:hover td { background: rgba(255,255,255,0.025); }
+  .legend .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 4px;
+    display: inline-block;
+    white-space: nowrap;
+  }
+  .legend .component-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  .legend .file-path {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: #555;
+    display: block;
+    margin-top: 3px;
+  }
+  .legend .screenshot-tip {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .jira-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    font-size: 11px;
+    background: rgba(38,132,255,0.15);
+    color: #7cb8ff;
+    border: 1px solid rgba(38,132,255,0.3);
+    border-radius: 4px;
+    padding: 2px 7px;
+    display: inline-block;
+    white-space: nowrap;
+    margin: 1px 2px;
+  }
+  .jira-cell {
+    line-height: 2;
+  }
+
+  .frame-tag { background: var(--frame); color: #ccc; }
+  .tag-a { background: var(--accent-a); color: #000; }
+  .tag-b { background: var(--accent-b); color: #000; }
+  .tag-c { background: var(--accent-c); color: #000; }
+  .tag-d { background: var(--accent-d); color: #000; }
+  .tag-e { background: var(--accent-e); color: #000; }
+  .tag-f { background: var(--accent-f); color: #000; }
+  .tag-g { background: var(--accent-g); color: #000; }
+  .tag-h { background: var(--accent-h); color: #000; }
+
+  /* ---- Cross-reference table ---- */
+  .xref {
+    max-width: 1140px;
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+    font-size: 13px;
+  }
+  .xref th {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 2px solid var(--border);
+  }
+  .xref td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .xref tr:last-child td { border-bottom: none; }
+  .xref tr:hover td { background: rgba(255,255,255,0.025); }
+  .xref .jira-id {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 13px;
+    color: #7cb8ff;
+  }
+  .xref .story {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .xref .zones-cell .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    display: inline-block;
+    white-space: nowrap;
+    margin: 1px 2px;
+  }
+  .xref .strikethrough {
+    text-decoration: line-through;
+    opacity: 0.35;
+  }
+
+  /* ---- Notes ---- */
+  .notes {
+    max-width: 1140px;
+    margin-top: 32px;
+    padding: 20px 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.8;
+  }
+  .notes strong { color: var(--text); font-weight: 600; }
+  .notes ul { padding-left: 20px; margin-top: 8px; }
+  .notes li { margin-bottom: 4px; }
+  .notes code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    background: rgba(255,255,255,0.06);
+    padding: 1px 6px;
+    border-radius: 3px;
+  }
+</style>
+</head>
+<body>
+
+<h1>JIRA Screen Map &mdash; Dwell Time Dashboard</h1>
+<p class="subtitle">
+  Reference map for the <strong>Dwell Time Accuracy Dashboard</strong>.
+  Each colored zone (A&ndash;H) is labeled with its associated <strong>JIRA ticket numbers</strong>.
+  <strong>Zones D&ndash;H</strong> only appear after clicking a location row in Zone C.
+</p>
+
+<!-- ======== Screen wireframe ======== -->
+<div class="screen-map">
+  <div class="zone sidebar">
+    <span class="zone-label" style="background:var(--frame);color:#ccc;">FRAME</span>
+    <span class="zone-name">Sidebar</span>
+    <span class="zone-desc">Nav &middot; Branding &middot; Menu</span>
+  </div>
+
+  <div class="zone header">
+    <span class="zone-label" style="background:var(--frame);color:#ccc;">FRAME</span>
+    <span class="zone-name">Top Bar &mdash; Dark Mode &middot; Language &middot; Activity &middot; Notifications &middot; Profile</span>
+  </div>
+
+  <div class="main-content">
+    <div class="content-zone zone-a">
+      <span class="zone-label">A</span>
+      <span class="zone-name">Page Header &amp; Severity Legend</span>
+      <div class="jira-pills">
+        <span class="jira-pill">JIRA 24</span>
+        <span class="jira-pill">JIRA 46</span>
+      </div>
+    </div>
+    <div class="content-zone zone-b">
+      <span class="zone-label">B</span>
+      <span class="zone-name">KPI Strip &mdash; 4 Summary Cards</span>
+      <div class="jira-pills">
+        <span class="jira-pill">JIRA 24</span>
+        <span class="jira-pill">JIRA 31</span>
+      </div>
+    </div>
+    <div class="content-zone zone-c">
+      <span class="zone-label">C</span>
+      <span class="zone-name">Wall of Shame &mdash; Location Ranking Table</span>
+      <span class="zone-desc">Search, sort, filter, category breakdown &middot; Click a row to reveal D&ndash;H</span>
+      <div class="jira-pills">
+        <span class="jira-pill">JIRA 24</span>
+        <span class="jira-pill">JIRA 46</span>
+        <span class="jira-pill">JIRA 44</span>
+        <span class="jira-pill">JIRA 31</span>
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <span class="detail-badge">&#x25BC; Appears after selecting a location row in Zone C</span>
+      <div class="content-zone zone-d">
+        <span class="zone-label">D</span>
+        <span class="zone-name">Location Snapshot Card</span>
+        <div class="jira-pills">
+          <span class="jira-pill">JIRA 46</span>
+          <span class="jira-pill">JIRA 44</span>
+        </div>
+      </div>
+      <div class="zone-ef-row">
+        <div class="content-zone zone-e">
+          <span class="zone-label">E</span>
+          <span class="zone-name">Root Cause Panel</span>
+          <div class="jira-pills">
+            <span class="jira-pill">JIRA 29</span>
+            <span class="jira-pill">JIRA 41</span>
+          </div>
+        </div>
+        <div class="content-zone zone-f">
+          <span class="zone-label">F</span>
+          <span class="zone-name">Weekday Panel</span>
+          <div class="jira-pills">
+            <span class="jira-pill">JIRA 45</span>
+          </div>
+        </div>
+      </div>
+      <div class="content-zone zone-g">
+        <span class="zone-label">G</span>
+        <span class="zone-name">Event Table &mdash; Individual Trip Details</span>
+        <div class="jira-pills">
+          <span class="jira-pill">JIRA 29</span>
+          <span class="jira-pill">JIRA 41</span>
+        </div>
+      </div>
+      <div class="content-zone zone-h">
+        <span class="zone-label">H</span>
+        <span class="zone-name">Action Panel &mdash; Log &amp; Track</span>
+        <div class="jira-pills">
+          <span class="jira-pill">JIRA 43</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="zone right-rail">
+    <span class="zone-label" style="background:var(--frame);color:#ccc;">FRAME</span>
+    <span class="zone-name" style="white-space:nowrap;">Ask / Mail Rail</span>
+  </div>
+
+  <div class="zone footer-zone">
+    <span class="zone-label" style="background:var(--frame);color:#ccc;">FRAME</span>
+    <span class="zone-name">&copy; Prosera Inc &middot; Privacy &middot; Terms &middot; Help</span>
+  </div>
+</div>
+
+<!-- ======== Zone Reference table ======== -->
+<p class="section-label">Zone &harr; JIRA Reference</p>
+<table class="legend">
+  <thead>
+    <tr>
+      <th style="width:55px;">Zone</th>
+      <th style="width:190px;">Feature Area</th>
+      <th style="width:140px;">JIRA Tickets</th>
+      <th style="width:230px;">Component / File</th>
+      <th>Screenshot Guide</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span class="tag tag-a">A</span></td>
+      <td><strong>Page Header</strong><br>Title, subtitle, severity badge legend</td>
+      <td class="jira-cell">
+        <span class="jira-tag">JIRA 24</span>
+        <span class="jira-tag">JIRA 46</span>
+      </td>
+      <td>
+        <span class="component-name">User00DwellHeader</span>
+        <span class="file-path">user00_dwell-header.tsx</span>
+      </td>
+      <td class="screenshot-tip">Capture the top section showing &ldquo;Dwell Time Accuracy&rdquo; heading and the colored severity badges.</td>
+    </tr>
+    <tr>
+      <td><span class="tag tag-b">B</span></td>
+      <td><strong>KPI Strip</strong><br>4 metric summary cards (total locations, structural, critical, avg dwell)</td>
+      <td class="jira-cell">
+        <span class="jira-tag">JIRA 24</span>
+        <span class="jira-tag">JIRA 31</span>
+      </td>
+      <td>
+        <span class="component-name">User00DwellKpiStrip</span>
+        <span class="file-path">user00_dwell-kpi-strip.tsx</span>
+      </td>
+      <td class="screenshot-tip">Capture the row of 4 colored stat cards below the header. Include all 4 cards in a single snip.</td>
+    </tr>
+    <tr>
+      <td><span class="tag tag-c">C</span></td>
+      <td><strong>Wall of Shame</strong><br>Ranked location table with search, sort, filter, category bars</td>
+      <td class="jira-cell">
+        <span class="jira-tag">JIRA 24</span>
+        <span class="jira-tag">JIRA 46</span>
+        <span class="jira-tag">JIRA 44</span>
+        <span class="jira-tag">JIRA 31</span>
+      </td>
+      <td>
+        <span class="component-name">User00DwellWallOfShame</span>
+        <span class="file-path">user00_dwell-wall-of-shame.tsx</span>
+      </td>
+      <td class="screenshot-tip">Capture the full data table card &mdash; title bar, search/filter row, column headers, and visible rows. For sort/filter feedback, apply the action first then capture.</td>
+    </tr>
+    <tr>
+      <td><span class="tag tag-d">D</span></td>
+      <td><strong>Location Snapshot</strong><br>Selected location detail card (rank, depot, severity, KPIs)</td>
+      <td class="jira-cell">
+        <span class="jira-tag">JIRA 46</span>
+        <span class="jira-tag">JIRA 44</span>
+      </td>
+      <td>
+        <span class="component-name">User00DwellLocationSnapshot</span>
+        <span class="file-path">user00_dwell-location-snapshot.tsx</span>
+      </td>
+      <td class="screenshot-tip">Click a location row first (Zone C), then capture the summary card showing rank badge, depot name, severity, and stats.</td>
+    </tr>
+    <tr>
+      <td><span class="tag tag-e">E</span></td>
+      <td><strong>Root Cause Panel</strong><br>Dwell cause breakdown grouped by carrier, reason, route, etc. (Pareto analysis)</td>
+      <td class="jira-cell">
+        <span class="jira-tag">JIRA 29</span>
+        <span class="jira-tag">JIRA 41</span>
+      </td>
+      <td>
+        <span class="component-name">User00DwellRootCausePanel</span>
+        <span class="file-path">user00_dwell-root-cause-panel.tsx</span>
+      </td>
+      <td class="screenshot-tip">Capture the <strong>left</strong> card in the 2-column row. Shows cause groups with % bars. Include header + all table rows.</td>
+    </tr>
+    <tr>
+      <td><span class="tag tag-f">F</span></td>
+      <td><strong>Weekday Panel</strong><br>Day-of-week severity heatmap (Mon&ndash;Sun, &ge;75% flagging, lost hours)</td>
+      <td class="jira-cell">
+        <span class="jira-tag">JIRA 45</span>
+      </td>
+      <td>
+        <span class="component-name">User00DwellWeekdayPanel</span>
+        <span class="file-path">user00_dwell-weekday-panel.tsx</span>
+      </td>
+      <td class="screenshot-tip">Capture the <strong>right</strong> card in the 2-column row. Shows each weekday with severity bars. Include all 7 days.</td>
+    </tr>
+    <tr>
+      <td><span class="tag tag-g">G</span></td>
+      <td><strong>Event Table</strong><br>Individual trip-level details (PRO#, carrier, times, deviation, vehicle type)</td>
+      <td class="jira-cell">
+        <span class="jira-tag">JIRA 29</span>
+        <span class="jira-tag">JIRA 41</span>
+      </td>
+      <td>
+        <span class="component-name">User00DwellEventTable</span>
+        <span class="file-path">user00_dwell-event-table.tsx</span>
+      </td>
+      <td class="screenshot-tip">Capture the full-width trip detail table. Include column headers, first 5&ndash;10 rows, and any active category filter buttons.</td>
+    </tr>
+    <tr>
+      <td><span class="tag tag-h">H</span></td>
+      <td><strong>Action Panel</strong><br>Log actions per location (add note, assign owner, status, history)</td>
+      <td class="jira-cell">
+        <span class="jira-tag">JIRA 43</span>
+      </td>
+      <td>
+        <span class="component-name">User00DwellActionPanel</span>
+        <span class="file-path">user00_dwell-action-panel.tsx</span>
+      </td>
+      <td class="screenshot-tip">Capture the action logging card at the bottom. Show form fields and any existing logged action entries.</td>
+    </tr>
+    <tr style="opacity:0.4;">
+      <td><span class="tag frame-tag">FRAME</span></td>
+      <td><strong>Sidebar / Top Bar / Footer / Right Rail</strong><br>App shell infrastructure</td>
+      <td class="jira-cell">&mdash;</td>
+      <td>
+        <span class="component-name">page.tsx (frame)</span>
+        <span class="file-path">Sidebar, Header, Footer, RightRail</span>
+      </td>
+      <td class="screenshot-tip">Prosera framework elements &mdash; not associated with feature JIRA tickets.</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ======== JIRA Ticket Cross-Reference ======== -->
+<p class="section-label">JIRA Ticket &rarr; Screen Zones</p>
+<table class="xref">
+  <thead>
+    <tr>
+      <th style="width:90px;">Ticket</th>
+      <th style="width:120px;">Zones</th>
+      <th>User Story</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span class="jira-id">JIRA 24</span></td>
+      <td class="zones-cell">
+        <span class="tag tag-a">A</span>
+        <span class="tag tag-b">B</span>
+        <span class="tag tag-c">C</span>
+      </td>
+      <td class="story">&ldquo;Wall of Shame&rdquo; report &mdash; rank stores/regions worst-to-best, display top metrics (excess dwell minutes, Euro labor costs), color-coded list with drill-down capability.</td>
+    </tr>
+    <tr>
+      <td><span class="jira-id">JIRA 29</span></td>
+      <td class="zones-cell">
+        <span class="tag tag-e">E</span>
+        <span class="tag tag-g">G</span>
+      </td>
+      <td class="story">Root cause analysis &mdash; correlate deviations by store, route, days, regions, timeslots, drivers, or trailer types (Pareto analysis).</td>
+    </tr>
+    <tr>
+      <td><span class="jira-id">JIRA 31</span></td>
+      <td class="zones-cell">
+        <span class="tag tag-b">B</span>
+        <span class="tag tag-c">C</span>
+      </td>
+      <td class="story">Categorize deliveries by deviation level (on track to very high) and display total weekly hours lost and total Euros for those lost hours.</td>
+    </tr>
+    <tr>
+      <td><span class="jira-id">JIRA 41</span></td>
+      <td class="zones-cell">
+        <span class="tag tag-e">E</span>
+        <span class="tag tag-g">G</span>
+      </td>
+      <td class="story">Root cause analysis correlating equipment type (vehicle size, tractor/trailer type) to store dwell time. Child of JIRA 46.</td>
+    </tr>
+    <tr>
+      <td><span class="jira-id">JIRA 43</span></td>
+      <td class="zones-cell">
+        <span class="tag tag-h">H</span>
+      </td>
+      <td class="story">Operations manager input &mdash; accept, reject, or modify deviations; add notes to &ldquo;close the loop&rdquo; with chronological action history.</td>
+    </tr>
+    <tr>
+      <td><span class="jira-id">JIRA 44</span></td>
+      <td class="zones-cell">
+        <span class="tag tag-c">C</span>
+        <span class="tag tag-d">D</span>
+      </td>
+      <td class="story">Auto-flag stores where &ge;50% of monthly deliveries have &ldquo;very high&rdquo; deviation. Flag on main page (Zone C) and show detail in drill-down (Zone D).</td>
+    </tr>
+    <tr>
+      <td><span class="jira-id">JIRA 45</span></td>
+      <td class="zones-cell">
+        <span class="tag tag-f">F</span>
+      </td>
+      <td class="story">Auto-flag stores where &ge;75% of specific weekdays have &ldquo;very high&rdquo; deviation and the associated Euro cost.</td>
+    </tr>
+    <tr>
+      <td><span class="jira-id">JIRA 46</span></td>
+      <td class="zones-cell">
+        <span class="tag tag-a">A</span>
+        <span class="tag tag-c">C</span>
+        <span class="tag tag-d">D</span>
+      </td>
+      <td class="story">Auto-classify each store into deviation categories to force-rank worst-to-best dwell time with related Euro costs.</td>
+    </tr>
+    <tr class="strikethrough" style="opacity:0.3;">
+      <td><span class="jira-id" style="text-decoration:line-through;">JIRA 27</span></td>
+      <td>&mdash;</td>
+      <td class="story" style="text-decoration:line-through;">Duplicate &mdash; calculated in JIRA 46.</td>
+    </tr>
+    <tr class="strikethrough" style="opacity:0.3;">
+      <td><span class="jira-id" style="text-decoration:line-through;">JIRA 28</span></td>
+      <td>&mdash;</td>
+      <td class="story" style="text-decoration:line-through;">Duplicate &mdash; classified in JIRA 46.</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ======== How to use ======== -->
+<div class="notes">
+  <strong>How to use this map:</strong>
+  <ul>
+    <li><strong>Full dashboard screenshot</strong> &mdash; Use for epic-level or overview tickets (e.g. JIRA 24). Capture the entire browser viewport.</li>
+    <li><strong>Individual zone screenshot</strong> &mdash; Use <code>Win+Shift+S</code> to snip just the zone area matching your ticket. Reference the zone letter in the JIRA comment.</li>
+    <li><strong>Zones D&ndash;H require interaction</strong> &mdash; Click a location row in Zone C first to reveal the detail panels, then screenshot the relevant zone.</li>
+    <li><strong>Before/After pairs</strong> &mdash; For change requests, capture the zone before and after your change, then attach both to the JIRA ticket.</li>
+    <li><strong>Multi-zone tickets</strong> &mdash; Some tickets (e.g. JIRA 24, JIRA 46) span multiple zones. Screenshot each relevant zone separately and label them in your JIRA comment.</li>
+    <li><strong>This file lives at</strong> <code>/public/jira-screen-map.html</code> &mdash; accessible at <code>http://localhost:3000/jira-screen-map.html</code> when the dev server is running.</li>
+  </ul>
+</div>
+
+</body>
+</html>

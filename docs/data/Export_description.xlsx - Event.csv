@@ -1,0 +1,16 @@
+Event,Signification (FR),Meaning (EN)
+HPL,Accrochage d’une remorque pré‑chargée (Hook Preloaded Trailer),Hook Preloaded Trailer
+LUL,Déchargement en direct (Live Unload),Live Unload
+DMT,Dépose d’une remorque vide (Drop Empty Trailer),Drop Empty Trailer
+LLD,Chargement en direct (Live Load),Live Load
+DRL,Dépose finale d’une remorque chargée (Final Drop Loaded Trailer),Final Drop Loaded Trailer
+EBT,Fin déplacement en tracteur seul (End Bobtail),End Bobtail (tractor without trailer)
+BBT,Début déplacement en tracteur seul (Begin Bobtail),Begin Bobtail (tractor without trailer)
+HLT,Accrochage d’une remorque chargée (Hook Loaded Trailer),Hook Loaded Trailer
+DLT,Dépose d’une remorque chargée (Drop Loaded Trailer),Drop Loaded Trailer
+RTP,Point de route / de passage (Route Point),Route Point / waypoint
+HMT,Accrochage d’une remorque vide (Hook Empty Trailer),Hook Empty Trailer
+XDU,Déchargement cross‑dock (Transfer Unload / Cross‑dock),Cross‑dock unloading / Transfer Unload
+EMT,Fin déplacement avec remorque vide (End Empty),End Empty (tractor with empty trailer)
+XDL,Chargement cross‑dock (Transfer Load / Cross‑dock),Cross‑dock loading / Transfer Load
+BMT,Début déplacement avec remorque vide (Begin Empty),Begin Empty (tractor with empty trailer)

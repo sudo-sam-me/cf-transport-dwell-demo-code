@@ -1,0 +1,29 @@
+{
+  "overviewLabel": "Overview: Trends, Insights and Recommendations",
+  "overviewParagraph": [
+    "The time frame analyzed is Q4 2024 (October–December) (LOD live unload/load events only); 742 stores were analyzed, with 8,776 aggregate excessive dwell deviation events and 8,464 aggregate critical dwell deviation events.",
+    "Aggregate excessive dwell deviation minutes total 61,963 minutes, and aggregate critical dwell deviation minutes total 338,588 minutes.",
+    "Across the past three months, critical dwell activity remained relatively stable month over month; the Top 10 worst-performing stores share recurring transport type patterns (for example VAN) as a common denominator.",
+    "To minimize excess and critical dwell minutes network-wide, prioritize dock scheduling, carrier-type coaching, and weekly critical-minute reduction targets by depot."
+  ],
+  "insightLabel": "Insight Example",
+  "insightBullets": [
+    "Type VAN (Truck) occurred 1913 times, 39973 dwell minutes total.",
+    "Code FSH (Standard fresh delivery) occurred 812 times, 21103 dwell minutes total.",
+    "Code DGD (Dry goods delivery) occurred 638 times, 7863 dwell minutes total.",
+    "Code FPR (FMCG promotion) occurred 183 times, 5903 dwell minutes total.",
+    "Code NFD (Non‑food) occurred 187 times, 4216 dwell minutes total."
+  ],
+  "meta": {
+    "storesAnalyzed": 742,
+    "excessiveDwellDeviationEvents": 8776,
+    "criticalDwellDeviationEvents": 8464,
+    "excessiveDwellDeviationMinutes": 61963.28,
+    "criticalDwellDeviationMinutes": 338587.83,
+    "critByMonth": [
+      2926,
+      2736,
+      2802
+    ]
+  }
+}

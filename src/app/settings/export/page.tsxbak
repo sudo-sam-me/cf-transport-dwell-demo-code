@@ -1,0 +1,913 @@
+"use client"
+
+import * as React from "react"
+import { useRouter, usePathname } from "next/navigation"
+import Link from "next/link"
+import { useState } from "react"
+import {
+  ActivityIcon,
+  BellIcon,
+  ChevronRightIcon,
+  LanguagesIcon,
+  SearchIcon,
+  FileTextIcon,
+} from "lucide-react"
+
+import { Input } from "@/components/ui/input"
+import { Button } from "@/components/ui/button"
+import { Separator } from "@/components/ui/separator"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuBadge,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarMenuSub,
+  SidebarMenuSubButton,
+  SidebarMenuSubItem,
+  SidebarProvider,
+  SidebarTrigger,
+} from "@/components/ui/sidebar"
+import { Progress } from "@/components/ui/progress"
+
+import SearchDialog from "@/components/builder/dialog-search"
+import LanguageDropdown from "@/components/builder/dropdown-language"
+import ActivityDialog from "@/components/builder/dialog-activity"
+import NotificationDropdown from "@/components/builder/dropdown-notification"
+import ProfileDropdown from "@/components/builder/dropdown-profile"
+import { User00SidebarBranding } from "@/components/prosera/user00_sidebar-branding"
+
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Label } from "@/components/ui/label"
+import { ArrowLeft, Loader2, FileCode, CheckCircle2, AlertCircle, Github, X, Plus, Trash2 } from "lucide-react"
+import {
+  MenuItem,
+  MenuSubItem,
+  mainMenuItems,
+  sidebarSections,
+  sidebarFooter,
+} from "@/config/sidebar-menu"
+import type { ComponentReference } from "@/types/layout"
+
+// Sidebar component for rendering menu items with active highlighting and pathname-based open state
+const SidebarGroupedMenuItems = ({ data, groupLabel }: { data: MenuItem[]; groupLabel?: string }) => {
+  const pathname = usePathname()
+  
+  const isPathActive = React.useCallback((href?: string) => {
+    if (!href || href === "#" || href === "") return false
+    const hrefPath = href.split("#")[0].trim()
+    const currentPath = pathname.split("#")[0].trim()
+    if (hrefPath === "/") return currentPath === "/"
+    if (currentPath === hrefPath) return true
+    if (currentPath.startsWith(hrefPath + "/")) return true
+    return false
+  }, [pathname])
+  
+  const hasActiveChild = React.useCallback((items?: MenuSubItem[]) => {
+    if (!items) return false
+    return items.some((subItem) => isPathActive(subItem.href))
+  }, [isPathActive])
+  
+  const [manualStates, setManualStates] = useState<Record<string, boolean>>({})
+  
+  const openStates = React.useMemo(() => {
+    const combined: Record<string, boolean> = {}
+    data.forEach((item) => {
+      if (item.items) {
+        const childActive = hasActiveChild(item.items)
+        combined[item.label] = childActive ? true : (manualStates[item.label] ?? false)
+      }
+    })
+    return combined
+  }, [data, hasActiveChild, manualStates])
+  
+  return (
+    <SidebarGroup>
+      {groupLabel && <SidebarGroupLabel>{groupLabel}</SidebarGroupLabel>}
+      <SidebarGroupContent>
+        <SidebarMenu>
+          {data.map((item) => {
+            const itemActive = isPathActive(item.href)
+            const childActive = hasActiveChild(item.items)
+            const isOpen = openStates[item.label] ?? false
+            
+            if (item.items) {
+              return (
+                <Collapsible 
+                  className="group/collapsible" 
+                  key={item.label}
+                  open={isOpen}
+                  onOpenChange={(open) => {
+                    if (!hasActiveChild(item.items)) {
+                      setManualStates(prev => ({ ...prev, [item.label]: open }))
+                    }
+                  }}
+                >
+                  <SidebarMenuItem>
+                    <CollapsibleTrigger asChild>
+                      <SidebarMenuButton tooltip={item.label} isActive={childActive && !isOpen}>
+                        <item.icon />
+                        <span>{item.label}</span>
+                        <ChevronRightIcon className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
+                      </SidebarMenuButton>
+                    </CollapsibleTrigger>
+                    <CollapsibleContent>
+                      <SidebarMenuSub>
+                        {item.items.map((subItem: MenuSubItem) => {
+                          const subItemActive = isPathActive(subItem.href)
+                          return (
+                            <SidebarMenuSubItem key={subItem.label}>
+                              <SidebarMenuSubButton className="justify-between" asChild isActive={subItemActive}>
+                                <Link href={subItem.href}>
+                                  {subItem.label}
+                                  {subItem.badge && (
+                                    <span className="bg-primary/10 flex h-5 min-w-5 items-center justify-center rounded-full text-xs">
+                                      {subItem.badge}
+                                    </span>
+                                  )}
+                                </Link>
+                              </SidebarMenuSubButton>
+                            </SidebarMenuSubItem>
+                          )
+                        })}
+                      </SidebarMenuSub>
+                    </CollapsibleContent>
+                  </SidebarMenuItem>
+                </Collapsible>
+              )
+            } else {
+              return (
+                <SidebarMenuItem key={item.label}>
+                  <SidebarMenuButton tooltip={item.label} asChild isActive={itemActive}>
+                    <Link href={item.href || "#"}>
+                      <item.icon />
+                      <span>{item.label}</span>
+                    </Link>
+                  </SidebarMenuButton>
+                  {item.badge && <SidebarMenuBadge className="bg-primary/10 rounded-full">{item.badge}</SidebarMenuBadge>}
+                </SidebarMenuItem>
+              )
+            }
+          })}
+        </SidebarMenu>
+      </SidebarGroupContent>
+    </SidebarGroup>
+  )
+}
+
+export default function SettingsExportPage() {
+  const router = useRouter()
+  const [generating, setGenerating] = React.useState(false)
+  const [result, setResult] = React.useState<{ success: boolean; message?: string; componentCount?: number; error?: string } | null>(null)
+  const [components, setComponents] = React.useState<ComponentReference[]>([])
+  const [loading, setLoading] = React.useState(true)
+  
+  // Export state
+  const [exportResult, setExportResult] = React.useState<{ success: boolean; message?: string; changelog?: string; error?: string } | null>(null)
+  const [exporting, setExporting] = React.useState(false)
+  const [exportingType, setExportingType] = React.useState<"full" | "clean" | null>(null)
+  
+  // Export exclusions state
+  const [exclusions, setExclusions] = React.useState<string[]>([])
+  const [newExclusion, setNewExclusion] = React.useState<string>("")
+  
+  // Load exclusions from localStorage on mount
+  React.useEffect(() => {
+    const stored = localStorage.getItem("github-export-exclusions")
+    if (stored) {
+      try {
+        setExclusions(JSON.parse(stored))
+      } catch (e) {
+        console.error("Error parsing exclusions:", e)
+      }
+    } else {
+      // Set default exclusions
+      const defaults = [
+        "next.config.ts",
+        "next.config.js",
+        "next.config.mjs",
+        "next-env.d.ts",
+        "eslint.config.mjs",
+        "postcss.config.mjs",
+        "postcss.config.js",
+        "tsconfig.json",
+        "dummy"
+      ]
+      setExclusions(defaults)
+      localStorage.setItem("github-export-exclusions", JSON.stringify(defaults))
+    }
+  }, [])
+  
+  // Save exclusions to localStorage whenever they change
+  React.useEffect(() => {
+    if (exclusions.length > 0) {
+      localStorage.setItem("github-export-exclusions", JSON.stringify(exclusions))
+    }
+  }, [exclusions])
+  
+  const handleAddExclusion = () => {
+    if (newExclusion.trim() && !exclusions.includes(newExclusion.trim())) {
+      setExclusions([...exclusions, newExclusion.trim()])
+      setNewExclusion("")
+    }
+  }
+  
+  const handleRemoveExclusion = (exclusion: string) => {
+    setExclusions(exclusions.filter(e => e !== exclusion))
+  }
+  
+  const handleAddPreset = (preset: string) => {
+    if (!exclusions.includes(preset)) {
+      setExclusions([...exclusions, preset])
+    }
+  }
+  
+  const presetSuggestions = [
+    "next.config.ts",
+    "next.config.js",
+    "next.config.mjs",
+    "next-env.d.ts",
+    "eslint.config.mjs",
+    "postcss.config.mjs",
+    "postcss.config.js",
+    "tsconfig.json",
+    "jsconfig.json",
+    "tailwind.config.ts",
+    "tailwind.config.js",
+    "dummy"
+  ]
+
+  // Load component list on mount
+  React.useEffect(() => {
+    fetch("/api/generate-components-docs")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.success) {
+          setComponents(data.components || [])
+        }
+        setLoading(false)
+      })
+      .catch(() => {
+        setLoading(false)
+      })
+  }, [])
+  
+  const handleExport = async (exportType: "full" | "clean") => {
+    // Read values from localStorage (managed by Integrations page)
+    const githubToken = localStorage.getItem("github-export-token")
+    const fullRepositoryUrl = localStorage.getItem("github-full-repo-url") || ""
+    const cleanRepositoryUrl = localStorage.getItem("github-clean-repo-url") || ""
+    // Use OpenAI key from Integrations settings (with fallback to legacy key)
+    const openaiKey = localStorage.getItem("llm-openai-key") || localStorage.getItem("openai-export-key") || ""
+    
+    if (!githubToken) {
+      alert("Please configure your GitHub Personal Access Token in Integrations")
+      router.push("/settings/integration")
+      return
+    }
+    
+    const repositoryUrl = exportType === "full" ? fullRepositoryUrl : cleanRepositoryUrl
+    
+    if (!repositoryUrl) {
+      alert(`Please configure the GitHub repository URL for ${exportType === "full" ? "full" : "clean"} export in Integrations`)
+      router.push("/settings/integration")
+      return
+    }
+    
+    setExporting(true)
+    setExportingType(exportType)
+    setExportResult(null)
+    
+    try {
+      // Get exclusions from localStorage
+      const storedExclusions = localStorage.getItem("github-export-exclusions")
+      const userExclusions = storedExclusions ? JSON.parse(storedExclusions) : []
+      
+      const response = await fetch("/api/github-export", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          repositoryUrl,
+          exportType,
+          token: githubToken,
+          openaiKey: openaiKey || undefined, // Only send if provided
+          exclusions: userExclusions, // Send user-defined exclusions
+        }),
+      })
+      
+      const data = await response.json()
+      
+      if (data.success) {
+        setExportResult({
+          success: true,
+          message: data.message,
+          changelog: data.changelog,
+        })
+      } else {
+        setExportResult({
+          success: false,
+          error: data.error || "Failed to export repository",
+        })
+      }
+    } catch {
+      setExportResult({
+        success: false,
+        error: "Failed to export repository",
+      })
+    } finally {
+      setExporting(false)
+      setExportingType(null)
+    }
+  }
+
+  const handleGenerateComponents = async () => {
+    setGenerating(true)
+    setResult(null)
+
+    try {
+      const response = await fetch("/api/generate-components-docs", {
+        method: "POST",
+      })
+
+      const data = await response.json()
+
+      if (data.success) {
+        setResult({
+          success: true,
+          message: data.message,
+          componentCount: data.componentCount,
+        })
+      } else {
+        setResult({
+          success: false,
+          error: data.error || "Failed to generate documentation",
+        })
+      }
+    } catch {
+      setResult({
+        success: false,
+        error: "Failed to generate documentation",
+      })
+    } finally {
+      setGenerating(false)
+    }
+  }
+
+  const handleGenerateReadme = async () => {
+    setGenerating(true)
+    setResult(null)
+
+    try {
+      const response = await fetch("/api/generate-readme", {
+        method: "POST",
+      })
+
+      const data = await response.json()
+
+      if (data.success) {
+        setResult({
+          success: true,
+          message: data.message || "README.md generated successfully",
+        })
+      } else {
+        setResult({
+          success: false,
+          error: data.error || "Failed to generate README.md",
+        })
+      }
+    } catch {
+      setResult({
+        success: false,
+        error: "Failed to generate README.md",
+      })
+    } finally {
+      setGenerating(false)
+    }
+  }
+
+  return (
+    <div className="flex min-h-dvh w-full">
+      <SidebarProvider>
+        <Sidebar collapsible="icon">
+          <SidebarHeader>
+            <SidebarMenu>
+              <User00SidebarBranding href="/" className="gap-2.5 !bg-transparent [&>svg]:size-8 [&>a]:items-center" />
+              <SidebarMenuItem className="px-2 [[data-state=collapsed]_&]:hidden">
+                <div className="relative">
+                  <div className="text-muted-foreground pointer-events-none absolute inset-y-0 left-0 flex items-center justify-center pl-3 peer-disabled:opacity-50">
+                    <SearchIcon className="size-4" />
+                    <span className="sr-only">Search</span>
+                  </div>
+                  <Input type="text" placeholder="Search" className="peer bg-card pl-9" />
+                </div>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarHeader>
+
+          <SidebarContent>
+            <SidebarGroupedMenuItems data={mainMenuItems} />
+            {sidebarSections.map((section) => (
+              <SidebarGroupedMenuItems
+                key={section.groupLabel || "main"}
+                data={section.items}
+                groupLabel={section.groupLabel}
+              />
+            ))}
+          </SidebarContent>
+
+          {(sidebarFooter.showUpgradeCard || sidebarFooter.showPlaceholder) && (
+            <SidebarFooter className="[[data-state=collapsed]_&]:hidden">
+              {sidebarFooter.showUpgradeCard ? (
+                <div className="flex flex-col gap-4 overflow-hidden rounded-md border p-4">
+                  <p className="truncate text-xl font-semibold">{sidebarFooter.upgradeCard.title}</p>
+                  <p className="text-sidebar-foreground/70 truncate text-sm">
+                    <span className="text-base font-medium">{sidebarFooter.upgradeCard.currentUsage}</span> of {sidebarFooter.upgradeCard.totalCapacity}
+                  </p>
+                  <Progress value={sidebarFooter.upgradeCard.progressPercentage} className="h-2" />
+                  <Button className="truncate" asChild>
+                    <a href={sidebarFooter.upgradeCard.ctaHref}>{sidebarFooter.upgradeCard.ctaLabel}</a>
+                  </Button>
+                </div>
+              ) : (
+                <div className="flex flex-col gap-4 overflow-hidden rounded-md border p-4 min-h-[140px]">
+                  {/* Placeholder space - replace this div content when ready */}
+                </div>
+              )}
+            </SidebarFooter>
+          )}
+        </Sidebar>
+
+        <div className="flex flex-1 flex-col">
+          <header className="bg-card sticky top-0 z-50 border-b">
+            <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 py-2 sm:px-6">
+              <div className="flex items-center gap-4">
+                <SidebarTrigger className="[&_svg]:!size-5" />
+                <Separator orientation="vertical" className="hidden !h-4 sm:block" />
+                <SearchDialog
+                  trigger={
+                    <>
+                      <Button variant="ghost" className="hidden !bg-transparent px-1 py-0 font-normal sm:block">
+                        <div className="text-muted-foreground hidden items-center gap-1.5 text-sm sm:flex">
+                          <SearchIcon />
+                          <span>Type to search...</span>
+                        </div>
+                      </Button>
+                      <Button variant="ghost" size="icon" className="sm:hidden">
+                        <SearchIcon />
+                        <span className="sr-only">Search</span>
+                      </Button>
+                    </>
+                  }
+                />
+              </div>
+
+              <div className="flex items-center gap-1.5">
+                <LanguageDropdown
+                  trigger={
+                    <Button variant="ghost" size="icon">
+                      <LanguagesIcon />
+                    </Button>
+                  }
+                />
+                <ActivityDialog
+                  trigger={
+                    <Button variant="ghost" size="icon">
+                      <ActivityIcon />
+                    </Button>
+                  }
+                />
+                <NotificationDropdown
+                  trigger={
+                    <Button variant="ghost" size="icon" className="relative">
+                      <BellIcon />
+                      <span className="bg-destructive absolute right-2.5 top-2 size-2 rounded-full" />
+                    </Button>
+                  }
+                />
+                <ProfileDropdown
+                  trigger={
+                    <Button variant="ghost" className="h-full p-0 font-normal sm:pr-1">
+                      <Avatar className="size-9.5 rounded-md">
+                        <AvatarImage src="https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-1.png" />
+                        <AvatarFallback>JD</AvatarFallback>
+                      </Avatar>
+                      <div className="hidden flex-col items-start gap-0.5 sm:flex md:max-lg:hidden">
+                        <span className="text-sm font-medium">John Doe</span>
+                        <span className="text-muted-foreground text-xs">Admin</span>
+                      </div>
+                    </Button>
+                  }
+                />
+              </div>
+            </div>
+          </header>
+
+          <main className="mx-auto size-full max-w-7xl flex-1 px-4 py-6 sm:px-6">
+            <div className="space-y-6">
+              <div className="flex items-center gap-4">
+                <Button variant="ghost" size="icon" onClick={() => router.push("/")} title="Back to main page">
+                  <ArrowLeft className="size-4" />
+                </Button>
+                <div>
+                  <h1 className="text-3xl font-bold">Export Documentation</h1>
+                  <p className="text-muted-foreground mt-1">
+                    Generate and export documentation files for your project
+                  </p>
+                </div>
+              </div>
+
+              {/* Component Documentation Generator */}
+              <Card>
+                <CardHeader>
+                  <CardTitle>Component Documentation</CardTitle>
+                  <CardDescription>
+                    Automatically regenerate PROSERA-COMPONENTS.md file with all available components
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  {loading ? (
+                    <div className="flex items-center justify-center py-8">
+                      <Loader2 className="size-6 animate-spin text-muted-foreground" />
+                    </div>
+                  ) : (
+                    <>
+                      <div className="space-y-2">
+                        <p className="text-sm font-medium">Found Components:</p>
+                        <div className="text-sm text-muted-foreground">
+                          <p>• UI Components: {components.filter(c => c.category === "ui").length}</p>
+                          <p>• ShadCN Studio Components: {components.filter(c => c.category === "shadcn-studio").length}</p>
+                          <p>• Custom Components: {components.filter(c => c.category === "custom").length}</p>
+                          <p className="mt-2 font-medium">Total: {components.length} components</p>
+                        </div>
+                      </div>
+
+                      {result && result.message?.includes("PROSERA-COMPONENTS") && (
+                        <div className={`rounded-lg border p-4 ${
+                          result.success 
+                            ? "border-green-500/50 bg-green-500/10" 
+                            : "border-destructive bg-destructive/10"
+                        }`}>
+                          <div className="flex items-start gap-3">
+                            {result.success ? (
+                              <CheckCircle2 className="size-5 text-green-600 mt-0.5" />
+                            ) : (
+                              <AlertCircle className="size-5 text-destructive mt-0.5" />
+                            )}
+                            <div className="flex-1">
+                              <p className={`font-medium ${
+                                result.success ? "text-green-600" : "text-destructive"
+                              }`}>
+                                {result.success ? "Success!" : "Error"}
+                              </p>
+                              <p className="text-sm mt-1">
+                                {result.message || result.error}
+                              </p>
+                              {result.componentCount && (
+                                <p className="text-xs text-muted-foreground mt-2">
+                                  Generated documentation for {result.componentCount} components
+                                </p>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                      )}
+
+                      <Button 
+                        onClick={handleGenerateComponents} 
+                        disabled={generating || loading}
+                        className="w-full"
+                        size="lg"
+                      >
+                        {generating ? (
+                          <>
+                            <Loader2 className="size-4 animate-spin mr-2" />
+                            Generating Documentation...
+                          </>
+                        ) : (
+                          <>
+                            <FileCode className="size-4 mr-2" />
+                            Generate PROSERA-COMPONENTS.md
+                          </>
+                        )}
+                      </Button>
+
+                      <div className="rounded-lg border p-4 bg-muted/50">
+                        <p className="text-sm font-medium mb-2">What this does:</p>
+                        <ul className="text-sm text-muted-foreground space-y-1 list-disc list-inside">
+                          <li>Scans all components in <code className="text-xs bg-background px-1 py-0.5 rounded">src/components/</code></li>
+                          <li>Extracts component information and descriptions</li>
+                          <li>Generates PROSERA-COMPONENTS.md in the project root</li>
+                          <li>Organizes components by category (UI, ShadCN Studio, Custom)</li>
+                          <li>Includes import paths for easy reference</li>
+                        </ul>
+                      </div>
+                    </>
+                  )}
+                </CardContent>
+              </Card>
+
+              {/* README Generator */}
+              <Card>
+                <CardHeader>
+                  <CardTitle>README.md</CardTitle>
+                  <CardDescription>
+                    Automatically regenerate README.md file with project information
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  {result && result.message?.includes("README") && (
+                    <div className={`rounded-lg border p-4 ${
+                      result.success 
+                        ? "border-green-500/50 bg-green-500/10" 
+                        : "border-destructive bg-destructive/10"
+                    }`}>
+                      <div className="flex items-start gap-3">
+                        {result.success ? (
+                          <CheckCircle2 className="size-5 text-green-600 mt-0.5" />
+                        ) : (
+                          <AlertCircle className="size-5 text-destructive mt-0.5" />
+                        )}
+                        <div className="flex-1">
+                          <p className={`font-medium ${
+                            result.success ? "text-green-600" : "text-destructive"
+                          }`}>
+                            {result.success ? "Success!" : "Error"}
+                          </p>
+                          <p className="text-sm mt-1">
+                            {result.message || result.error}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  <Button 
+                    onClick={handleGenerateReadme} 
+                    disabled={generating}
+                    className="w-full"
+                    size="lg"
+                  >
+                    {generating ? (
+                      <>
+                        <Loader2 className="size-4 animate-spin mr-2" />
+                        Generating README...
+                      </>
+                    ) : (
+                      <>
+                        <FileTextIcon className="size-4 mr-2" />
+                        Generate README.md
+                      </>
+                    )}
+                  </Button>
+
+                  <div className="rounded-lg border p-4 bg-muted/50">
+                    <p className="text-sm font-medium mb-2">What this does:</p>
+                    <ul className="text-sm text-muted-foreground space-y-1 list-disc list-inside">
+                      <li>Scans project structure to count components</li>
+                      <li>Generates comprehensive README.md in the project root</li>
+                      <li>Includes project overview, features, and setup instructions</li>
+                      <li>Updates component counts and project structure automatically</li>
+                    </ul>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Export Exclusions */}
+              <Card>
+                <CardHeader>
+                  <CardTitle>Export Exclusions</CardTitle>
+                  <CardDescription>
+                    Specify files and folders that should NOT be exported to GitHub. These exclusions are saved and applied to all exports.
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="exclusion-pattern">Add Exclusion Pattern</Label>
+                    <div className="flex gap-2">
+                      <Input
+                        id="exclusion-pattern"
+                        type="text"
+                        value={newExclusion}
+                        onChange={(e) => setNewExclusion(e.target.value)}
+                        placeholder="e.g., next.config.ts, config/, *.config.mjs"
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") {
+                            handleAddExclusion()
+                          }
+                        }}
+                        className="flex-1"
+                      />
+                      <Button onClick={handleAddExclusion} variant="outline">
+                        <Plus className="size-4 mr-2" />
+                        Add
+                      </Button>
+                    </div>
+                    <p className="text-xs text-muted-foreground">
+                      Supports exact file paths, folder paths, or glob patterns (e.g., <code>*.config.mjs</code>, <code>**/test/**</code>)
+                    </p>
+                  </div>
+                  
+                  {/* Preset Suggestions */}
+                  <div className="space-y-2">
+                    <Label>Quick Add Common Files:</Label>
+                    <div className="flex flex-wrap gap-2">
+                      {presetSuggestions
+                        .filter(preset => !exclusions.includes(preset))
+                        .map((preset) => (
+                          <Button
+                            key={preset}
+                            variant="outline"
+                            size="sm"
+                            onClick={() => handleAddPreset(preset)}
+                            className="text-xs"
+                          >
+                            <Plus className="size-3 mr-1" />
+                            {preset}
+                          </Button>
+                        ))}
+                    </div>
+                  </div>
+                  
+                  {/* Current Exclusions List */}
+                  {exclusions.length > 0 && (
+                    <div className="space-y-2">
+                      <Label>Current Exclusions ({exclusions.length})</Label>
+                      <div className="rounded-lg border p-3 bg-muted/30 space-y-2 max-h-60 overflow-y-auto">
+                        {exclusions.map((exclusion) => (
+                          <div
+                            key={exclusion}
+                            className="flex items-center justify-between rounded-md border bg-background p-2"
+                          >
+                            <code className="text-sm flex-1">{exclusion}</code>
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="icon"
+                              onClick={() => handleRemoveExclusion(exclusion)}
+                              className="h-7 w-7 text-destructive hover:text-destructive"
+                            >
+                              <X className="size-4" />
+                            </Button>
+                          </div>
+                        ))}
+                      </div>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={() => {
+                          if (confirm("Are you sure you want to clear all exclusions?")) {
+                            setExclusions([])
+                          }
+                        }}
+                        className="w-full"
+                      >
+                        <Trash2 className="size-4 mr-2" />
+                        Clear All Exclusions
+                      </Button>
+                    </div>
+                  )}
+                  
+                  {exclusions.length === 0 && (
+                    <div className="rounded-lg border p-4 bg-muted/30 text-center">
+                      <p className="text-sm text-muted-foreground">
+                        No exclusions configured. All files will be exported (except default system files).
+                      </p>
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+
+              {/* GitHub Export */}
+              <Card>
+                <CardHeader>
+                  <CardTitle>Export to GitHub</CardTitle>
+                  <CardDescription>
+                    Export your repository to GitHub with automatic changelog generation. Configure GitHub token, repository URLs, and OpenAI API key in{" "}
+                    <a href="/settings/integration" className="text-primary hover:underline">Integrations</a>.
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="rounded-lg border p-4 bg-muted/50">
+                    <p className="text-sm font-medium mb-2">Configuration Required:</p>
+                    <ul className="text-sm text-muted-foreground space-y-1 list-disc list-inside">
+                      <li>GitHub Personal Access Token</li>
+                      <li>Full Repository URL (for full export)</li>
+                      <li>Clean Repository URL (for clean export)</li>
+                      <li>OpenAI API Key (optional, for AI-enhanced changelog)</li>
+                    </ul>
+                    <p className="text-sm text-muted-foreground mt-2">
+                      All settings are managed in{" "}
+                      <a href="/settings/llm" className="text-primary hover:underline font-medium">Integrations</a>.
+                    </p>
+                  </div>
+
+                  {/* Export Result */}
+                  {exportResult && (
+                    <div className={`rounded-lg border p-4 ${
+                      exportResult.success 
+                        ? "border-green-500/50 bg-green-500/10" 
+                        : "border-destructive bg-destructive/10"
+                    }`}>
+                      <div className="flex items-start gap-3">
+                        {exportResult.success ? (
+                          <CheckCircle2 className="size-5 text-green-600 mt-0.5" />
+                        ) : (
+                          <AlertCircle className="size-5 text-destructive mt-0.5" />
+                        )}
+                        <div className="flex-1">
+                          <p className={`font-medium ${
+                            exportResult.success ? "text-green-600" : "text-destructive"
+                          }`}>
+                            {exportResult.success ? "Export Successful!" : "Export Failed"}
+                          </p>
+                          <p className="text-sm mt-1">
+                            {exportResult.message || exportResult.error}
+                          </p>
+                          {exportResult.changelog && (
+                            <details className="mt-3">
+                              <summary className="text-sm font-medium cursor-pointer">View Changelog</summary>
+                              <pre className="mt-2 p-3 bg-background rounded text-xs overflow-auto max-h-60">
+                                {exportResult.changelog}
+                              </pre>
+                            </details>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Export Buttons */}
+                  <div className="grid grid-cols-2 gap-4">
+                    <Button
+                      onClick={() => handleExport("full")}
+                      disabled={exporting}
+                      variant={exportingType === "full" ? "default" : "outline"}
+                      className="w-full"
+                      size="lg"
+                    >
+                      {exporting && exportingType === "full" ? (
+                        <>
+                          <Loader2 className="size-4 animate-spin mr-2" />
+                          Exporting...
+                        </>
+                      ) : (
+                        <>
+                          <Github className="size-4 mr-2" />
+                          Export Full Repository
+                        </>
+                      )}
+                    </Button>
+                    <Button
+                      onClick={() => handleExport("clean")}
+                      disabled={exporting}
+                      variant={exportingType === "clean" ? "default" : "outline"}
+                      className="w-full"
+                      size="lg"
+                    >
+                      {exporting && exportingType === "clean" ? (
+                        <>
+                          <Loader2 className="size-4 animate-spin mr-2" />
+                          Exporting...
+                        </>
+                      ) : (
+                        <>
+                          <Github className="size-4 mr-2" />
+                          Export Clean Repository
+                        </>
+                      )}
+                    </Button>
+                  </div>
+
+                  <div className="rounded-lg border p-4 bg-muted/50">
+                    <p className="text-sm font-medium mb-2">Export Types:</p>
+                    <ul className="text-sm text-muted-foreground space-y-2">
+                      <li>
+                        <strong>Full Repository:</strong> Exports everything including all administrative features (Menu, Snapshot, Changelog, Export, and Integrations submenus). Includes all API routes and export functionality.
+                      </li>
+                      <li>
+                        <strong>Clean Repository:</strong> Exports without the Export and Changelog submenus (permanently removed). Includes Menu, Snapshot, and Integrations submenus only. Ideal for end-user distribution without administrative tools.
+                      </li>
+                    </ul>
+                    <p className="text-sm text-muted-foreground mt-2">
+                      Both exports use a hybrid changelog approach: if a pre-generated changelog exists and is current, it will be used; otherwise, a changelog will be automatically generated using snapshot comparison with semantic versioning.
+                    </p>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </main>
+        </div>
+      </SidebarProvider>
+    </div>
+  )
+}
+

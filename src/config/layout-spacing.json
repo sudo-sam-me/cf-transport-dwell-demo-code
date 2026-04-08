@@ -1,0 +1,6 @@
+{
+  "componentToTitle": "mt-6",
+  "componentToFooter": "mb-8",
+  "betweenComponents": "space-y-6",
+  "betweenColumns": "gap-4"
+}

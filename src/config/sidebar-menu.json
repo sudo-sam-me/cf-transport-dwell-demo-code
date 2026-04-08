@@ -1,0 +1,53 @@
+{
+  "appName": "Store Delivery Demo",
+  "tabTitle": "Prosera Demo - Store Delivery Dwell Time",
+  "logo": "app-logo.png",
+  "mainMenuItems": [
+    {
+      "icon": "AlertTriangle",
+      "label": "Store Delivery Dwell Time",
+      "href": "/"
+    }
+  ],
+  "sidebarSections": [
+    {
+      "groupLabel": "Settings",
+      "items": [
+        {
+          "icon": "Settings",
+          "label": "Settings",
+          "items": [
+            {
+              "label": "Menu",
+              "href": "/settings/menu"
+            },
+            {
+              "label": "Snapshot",
+              "href": "/settings/snapshot"
+            },
+            {
+              "label": "Changelog",
+              "href": "/settings/changelog"
+            },
+            {
+              "label": "Layout",
+              "href": "/settings/layout"
+            },
+            {
+              "label": "Export",
+              "href": "/settings/export"
+            },
+            {
+              "label": "Integrations",
+              "href": "/settings/integration"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sidebarFooter": {
+    "showUpgradeCard": false,
+    "showPlaceholder": true
+  }
+}

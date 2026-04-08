@@ -1,0 +1,128 @@
+{
+  "appName": "File Manager",
+  "tabTitle": "Prosera Component Library",
+  "logo": null,
+  "favicon": null,
+  "mainMenuItems": [
+    {
+      "icon": "LayoutDashboard",
+      "label": "Dashboard",
+      "href": "/"
+    }
+  ],
+  "sidebarSections": [
+    {
+      "groupLabel": "Useful Pages",
+      "items": [
+        {
+          "icon": "FileText",
+          "label": "My Files",
+          "href": "#"
+        },
+        {
+          "icon": "Users",
+          "label": "Shared with me",
+          "href": "#",
+          "badge": "3"
+        },
+        {
+          "icon": "Clock",
+          "label": "Recent Files",
+          "href": "#"
+        },
+        {
+          "icon": "Star",
+          "label": "Starred files",
+          "href": "#"
+        },
+        {
+          "icon": "Trash",
+          "label": "Recycle Bin",
+          "href": "#"
+        }
+      ]
+    },
+    {
+      "groupLabel": "File Organization",
+      "items": [
+        {
+          "icon": "Folder",
+          "label": "Folders",
+          "href": "#"
+        },
+        {
+          "icon": "Server",
+          "label": "Storage Management",
+          "items": [
+            {
+              "label": "Cloud Storage",
+              "href": "#"
+            },
+            {
+              "label": "Local Storage",
+              "href": "#"
+            }
+          ]
+        },
+        {
+          "icon": "FileText",
+          "label": "File Details",
+          "href": "#"
+        },
+        {
+          "icon": "Settings",
+          "label": "Workspace",
+          "href": "#"
+        },
+        {
+          "icon": "Users",
+          "label": "Activity Logs",
+          "items": [
+            {
+              "label": "User Activity",
+              "href": "#",
+              "badge": "5"
+            },
+            {
+              "label": "File Changes",
+              "href": "#"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "groupLabel": "Settings",
+      "items": [
+        {
+          "icon": "Settings",
+          "label": "Settings",
+          "items": [
+            {
+              "label": "Menu",
+              "href": "/settings/menu"
+            },
+            {
+              "label": "Snapshot",
+              "href": "/settings/snapshot"
+            },
+            {
+              "label": "Changelog",
+              "href": "/settings/changelog"
+            },
+            {
+              "label": "Export",
+              "href": "/settings/export"
+            },
+            {
+              "label": "Integrations",
+              "href": "/settings/integration"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+
+

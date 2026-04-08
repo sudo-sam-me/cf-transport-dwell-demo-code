@@ -1,0 +1,454 @@
+# Prosera Component Library - Cursor Rules
+
+## 🎯 PRIMARY GOAL
+Enable non-technical Product Managers to build UI prototypes using natural language by:
+1. Using existing Prosera components when available
+2. Creating new custom components when needed (prefixed with `user00_`)
+3. Never asking technical questions - just build it
+4. Never modifying the base frame (sidebar/header/footer structure)
+5. Allowing sidebar menu customization through config file
+
+---
+
+## 🏗️ Framework Architecture
+
+### Frame + Fill Pattern
+This project uses a **fixed frame with flexible content**:
+- **FRAME (PROTECTED)**: Sidebar structure, header/top menu structure, footer structure
+- **CONFIG (EDITABLE)**: Sidebar menu data in `/src/config/sidebar-menu.ts`
+- **FILL (YOUR WORKSPACE)**: Main content area in `src/app/page.tsx`
+
+### The Sacred Rules
+1. **NEVER modify the sidebar component structure** in `page.tsx`
+2. **NEVER modify the header/top menu component structure** in `page.tsx`
+3. **NEVER modify the footer component structure** in `page.tsx`
+4. **ALWAYS edit sidebar menus** through `/src/config/sidebar-menu.ts`
+5. **ONLY work in the main content area** for prototype building
+
+### Frame Styling (Sidebar and Top Bar)
+The **only** styling change allowed on the sidebar and top bar is **background color** (to match the potential client's logo background). All other styling must remain unchanged:
+- ❌ Do NOT change font sizes, font family, padding, margins, borders, shadows, or any other visual properties of the sidebar or top bar
+- ✅ The single exception: background color may be set to match the client's logo background
+
+---
+
+## 📁 Component Locations
+
+### Standard ShadCN UI Components
+**Location**: `/src/components/ui/`
+**Available**: avatar, button, calendar, card, checkbox, collapsible, dialog, dropdown-menu, input, label, pagination, popover, progress, select, separator, sheet, sidebar, skeleton, sonner, switch, table, tooltip
+
+### ShadCN Studio Components
+**Location**: `/src/components/shadcn-studio/`
+
+**Blocks** (`/blocks/`):
+Chart Components:
+- typeline-chart-custom-label.tsx (timeline with custom labels)
+- typeline-chart-multiple.tsx (multi-line comparison)
+- typeline-chart.tsx (simple timeline)
+- typebar-chart-multiple.tsx (multi-series bars)
+- typebar-chart.tsx (simple bars)
+
+Dialog & Dropdown:
+- dialog-activity.tsx
+- dialog-search.tsx
+- dropdown-language.tsx
+- dropdown-notification.tsx
+- dropdown-profile.tsx
+
+Specialized:
+- advance-accordation.tsx (advanced accordion)
+- inventory-set.tsx (inventory display)
+- cta-vendor-recommendation.tsx (recommendations)
+- service-level-table-stats.tsx (SLA metrics)
+
+**Button Groups** (`/button-group/`):
+- button-group-07.tsx
+- button-group-12.tsx
+
+**Data Tables** (`/data-table/`):
+- data-table-03.tsx
+- data-table-04.tsx
+- data-table-05.tsx
+- data-table-11.tsx (most feature-rich, with sorting/filtering)
+- data-table-12.tsx
+
+**Date Pickers** (`/date-picker/`):
+- date-picker-02.tsx (range date picker)
+
+### Prosera Standard Components (PROTECTED - DO NOT MODIFY)
+**Location**: `/src/components/prosera/`
+These components are **infrastructure** and provide core functionality. They are **NON-NEGOTIABLE** and **MUST NOT** be modified, deleted, or replaced. They ensure consistency across all PM prototypes.
+
+**Protected Standard Components:**
+- `user00_sidebar-branding.tsx` - Core sidebar branding component (logo + app name display)
+- `user00_dark-mode-toggle.tsx` - Global dark mode toggle functionality
+- `user00_icon-picker.tsx` - Icon picker for settings menu configuration
+- `user00_page-selector.tsx` - Page selector for settings menu configuration
+
+**Protected Standard Hooks:**
+- `use-dark-mode.ts` - Dark mode state management hook (in `/src/hooks/`)
+
+**Rules for Standard Components:**
+- ❌ **NEVER** modify, delete, or rename these files
+- ❌ **NEVER** change their internal logic or structure
+- ❌ **NEVER** suggest alternatives or replacements
+- ✅ **ONLY** use them as-is via imports from `/src/components/prosera/`
+- ✅ **ONLY** update them if explicitly requested by the project maintainer
+- ✅ They are automatically included in all builds and pages
+
+**Why `/prosera/` directory?**
+These are Prosera-specific infrastructure components, distinct from:
+- ShadCN UI components (`/components/ui/`)
+- ShadCN Studio components (`/components/shadcn-studio/`)
+- User prototype components (`/components/custom/`)
+
+### Custom User Components (EDITABLE)
+**Location**: `/src/components/custom/`
+**Naming Convention**: All custom components MUST be prefixed with `user00_`
+
+**Prototype Components:**
+- `user00_component-showcase.tsx` - Demo/showcase page (can be customized)
+- Any other `user00_*` components created for specific prototypes
+
+### Sidebar Configuration
+**Location**: `/src/config/sidebar-menu.ts`
+**Purpose**: Contains ALL sidebar menu data - the ONLY file PMs should edit to customize the sidebar
+
+---
+
+## 🤖 AI Behavior Rules
+
+### Component Copy vs Insert Behavior
+
+**"copy"** = Custom Component (Shared)
+- Component goes to `/src/components/custom/`
+- MUST use `user00_` prefix
+- Follows all existing custom component rules
+- Example: "copy ComponentShowcase" → `/src/components/custom/user00_component-showcase.tsx`
+
+**"insert"** = Page-Local Component
+- **CRITICAL**: Determine which page the user is currently working on (check open files, context, or ask if unclear)
+- Component goes to `components/` subdirectory relative to **THAT specific page**
+- Component must be added to **THAT specific page**, not a different page
+- NO `user00_` prefix needed
+- If user is on `src/app/new-item-today/page.tsx` → component goes to `src/app/new-item-today/components/` and is added to `src/app/new-item-today/page.tsx`
+- If user is on `src/app/page.tsx` → component goes to `src/app/components/` and is added to `src/app/page.tsx`
+- If component has its own subdirectory (e.g., `x-chart-pan-zoom/` with multiple files), copy the ENTIRE subdirectory
+- Example: User working on `src/app/new-item-today/page.tsx`, says "insert TypelineChartInventoryStacked" → component goes to `src/app/new-item-today/components/typeline-chart-inventory-stacked.tsx` and is imported/used in `src/app/new-item-today/page.tsx`
+- Example with subdirectory: User on `src/app/new-item-today/page.tsx`, says "insert XChartPanZoom" → `src/app/new-item-today/components/x-chart-pan-zoom/` (entire folder) and is imported/used in `src/app/new-item-today/page.tsx`
+
+**"insert" EXCEPTIONS:**
+- Does NOT apply to anything under settings menu
+- Settings includes: menu, snapshot, changelog, layout, export, integrations
+- For settings pages, always use "copy" behavior (custom component rules)
+
+### When User Requests Something in Main Content
+
+**STEP 1**: Check if component exists
+**STEP 2**: If not, create it with `user00_` prefix in `/src/components/custom/`
+**STEP 3**: Import and use in main content area only
+**STEP 4**: Never suggest external installations
+
+### When User Wants to Change Sidebar Menus
+
+**ALWAYS edit** `/src/config/sidebar-menu.ts` - NEVER modify sidebar in `page.tsx`
+
+---
+
+## 📋 Sidebar Configuration Guide
+
+### Editable in `/src/config/sidebar-menu.ts`:
+
+✅ Application branding (`sidebarBranding.appName`)
+✅ **Frame styling**: Only background color may be changed (to match client's logo background). No other sidebar/top bar styling (font sizes, font family, padding, margins, etc.) may be changed.
+✅ Main menu items (`mainMenuItems`)
+✅ Sidebar sections (`sidebarSections`)
+✅ Menu labels, icons, hrefs, badges
+✅ Submenus
+✅ Footer configuration (`sidebarFooter`)
+
+### Adding Icons:
+```typescript
+import { CalendarIcon } from "lucide-react"
+{ icon: CalendarIcon, label: "Calendar", href: "#" }
+```
+
+Find icons at: https://lucide.dev/icons
+
+---
+
+## 📋 Custom Component Style Guide
+
+### File Structure:
+```typescript
+// /src/components/custom/user00_component-name.tsx
+"use client" // Only if needed
+
+import { cn } from "@/lib/utils"
+import { Card } from "@/components/ui/card"
+
+interface User00ComponentNameProps {
+  className?: string
+  // Clear prop names
+}
+
+export function User00ComponentName({ className }: User00ComponentNameProps) {
+  return <div className={cn("base-classes", className)}>{/* ... */}</div>
+}
+```
+
+### Naming:
+- Files: `user00_kebab-case.tsx`
+- Components: `User00PascalCase`
+- Props: `User00ComponentNameProps`
+
+---
+
+## 🎨 Style Patterns
+
+### Always use cn() for className merging
+```typescript
+<div className={cn("base-classes", conditionalClass && "conditional", className)} />
+```
+
+### Compose from existing components
+```typescript
+import { Card, CardContent } from "@/components/ui/card"
+```
+
+### Use Tailwind only (no inline styles)
+```typescript
+// ✅ Good
+<div className="flex items-center gap-4 p-6 rounded-lg">
+
+// ❌ Bad
+<div style={{ display: 'flex' }}>
+```
+
+### Prosera Design Tokens:
+- Colors: `bg-background`, `bg-card`, `bg-muted`, `text-foreground`, `text-muted-foreground`, `border`, `bg-primary`
+- Spacing: `p-4`, `p-6`, `gap-4`, `gap-6`, `space-y-4`
+- Borders: `rounded-lg`, `rounded-md`
+- Typography: `text-sm`, `text-lg`, `text-2xl`, `font-medium`, `font-semibold`
+
+---
+
+## 📏 Spacing Configuration
+
+### Use spacingConfig for Page-Level Spacing
+When adding components to pages, **ALWAYS** use `spacingConfig` for page-level spacing. This enables global spacing control via Settings > Layout.
+
+**Page-level spacing (use spacingConfig):**
+- Spacing between components: `${spacingConfig.betweenComponents}`
+- Title to first component: `${spacingConfig.componentToTitle}` (applied to component wrapper, not title)
+- Last component to footer: `${spacingConfig.componentToFooter}`
+- Between columns in page-level grids: `${spacingConfig.betweenColumns}`
+
+**Component-internal spacing (hardcoded is fine):**
+- Card padding: `p-6` (comes with Card component)
+- Button gaps: `gap-2` (comes with Button component)
+- Internal component spacing: `space-y-4` (within component boundaries)
+- These are component-level and don't need spacingConfig
+
+### Examples
+
+```typescript
+// ✅ Good - uses spacingConfig for page-level spacing
+<div className={`w-full ${spacingConfig.betweenComponents}`}>
+  <div className={spacingConfig.componentToTitle}>
+    <Component1 />
+  </div>
+  <Component2 />
+  <div className={spacingConfig.componentToFooter} />
+</div>
+
+// ❌ Bad - hardcoded page-level spacing
+<div className="w-full space-y-6">
+  <div className="mb-6">
+    <Component1 />
+  </div>
+  <Component2 />
+</div>
+```
+
+### Title Spacing Pattern (Option B)
+- Remove `mb-6` or similar from title div
+- Apply `${spacingConfig.componentToTitle}` to the wrapper div containing all components (first child gets margin-top)
+- This matches the layout system pattern and enables global control
+
+```typescript
+// ✅ Good - title has no margin, spacingConfig on component wrapper
+<div className="flex items-center justify-between">
+  <h1 className="text-3xl font-bold">Page Title</h1>
+</div>
+<div className={`w-full ${spacingConfig.betweenComponents}`}>
+  <div className={spacingConfig.componentToTitle}>
+    <FirstComponent />
+  </div>
+  <SecondComponent />
+</div>
+
+// ❌ Bad - hardcoded margin on title
+<div className="flex items-center justify-between mb-6">
+  <h1 className="text-3xl font-bold">Page Title</h1>
+</div>
+<div className="w-full space-y-6">
+  <FirstComponent />
+</div>
+```
+
+### When spacingConfig is Available
+- All pages load `spacingConfig` via `useEffect` hook
+- State: `const [spacingConfig, setSpacingConfig] = React.useState<SpacingConfig>(DEFAULT_SPACING_CONFIG)`
+- Loaded from: `fetch("/api/layout-spacing/read")`
+- Always available in page components
+
+---
+
+## 🚫 FORBIDDEN
+
+### Frame Structure
+❌ NEVER modify sidebar/header/footer structure in `page.tsx`
+❌ NEVER edit sidebar menus directly - use config file
+❌ NEVER change SidebarProvider wrapper
+❌ NEVER remove main layout
+❌ NEVER change sidebar or top bar styling (font sizes, font family, padding, margins, borders, etc.) except background color for client logo match
+
+### Standard Components & Hooks (CRITICAL - DO NOT MODIFY)
+❌ NEVER modify, delete, or rename standard components in `/src/components/prosera/`:
+   - `user00_sidebar-branding.tsx`
+   - `user00_dark-mode-toggle.tsx`
+   - `user00_icon-picker.tsx`
+   - `user00_page-selector.tsx`
+❌ NEVER modify, delete, or rename standard hooks in `/src/hooks/`:
+   - `use-dark-mode.ts`
+❌ NEVER suggest alternatives to standard components or hooks
+❌ NEVER change their props, structure, or internal logic
+❌ These are infrastructure components - treat them as immutable
+
+### Component Creation
+❌ Create components without `user00_` prefix
+❌ Place custom components in `/components/ui/` or `/components/shadcn-studio/`
+❌ Use inline styles
+❌ Ask technical questions
+❌ Suggest external package installations
+
+---
+
+## ✅ REQUIRED
+
+✅ Check if component exists first
+✅ Use `user00_` prefix for custom components
+✅ Place custom components in `/src/components/custom/`
+✅ Edit sidebar menus via `/src/config/sidebar-menu.ts`
+✅ Work only in main content area
+✅ Use Tailwind classes
+✅ Use TypeScript with clear props
+✅ Use `cn()` for className merging
+✅ Match existing design patterns
+✅ **ALWAYS** use standard components (`user00_sidebar-branding`, `user00_dark-mode-toggle`) - never recreate them
+✅ **ALWAYS** import standard components from `/src/components/prosera/` - they are guaranteed to exist
+✅ For sidebar/top bar: only background color may be changed (client logo match); all other styling (fonts, padding, margins, etc.) must stay as-is
+
+---
+
+## 📝 Example Workflows
+
+### Example 1: Add Component
+```typescript
+// In page.tsx <main> section
+import { Card, CardContent } from "@/components/ui/card"
+
+<Card>
+  <CardContent className="p-6">
+    <h2 className="text-2xl font-semibold">Dashboard</h2>
+  </CardContent>
+</Card>
+```
+
+### Example 2: Create Custom Component
+```typescript
+// Create /src/components/custom/user00_stats-card.tsx
+export function User00StatsCard({ title, value, icon: Icon }: User00StatsCardProps) {
+  return (
+    <Card>
+      <CardContent className="p-6">
+        <div className="flex items-center gap-4">
+          <Icon className="size-6" />
+          <div>
+            <p className="text-sm text-muted-foreground">{title}</p>
+            <p className="text-2xl font-semibold">{value}</p>
+          </div>
+        </div>
+      </CardContent>
+    </Card>
+  )
+}
+
+// Use in page.tsx
+import { User00StatsCard } from "@/components/custom/user00_stats-card"
+<User00StatsCard title="Users" value="1,234" icon={Users} />
+```
+
+### Example 3: Change Sidebar
+```typescript
+// Edit /src/config/sidebar-menu.ts
+export const sidebarBranding = {
+  appName: "CRM Dashboard", // Changed
+}
+
+export const sidebarSections: SidebarSection[] = [
+  {
+    groupLabel: "Sales",
+    items: [
+      { icon: UsersIcon, label: "Contacts", href: "#" },
+      { icon: DollarSignIcon, label: "Deals", href: "#", badge: "5" },
+    ]
+  }
+]
+```
+
+---
+
+## 🎯 Natural Language Support
+
+User says → You do:
+- "Add a button" → Add Button component
+- "Make it blue" → Add blue color class
+- "Change sidebar to CRM" → Edit config file
+- "Add Calendar to sidebar" → Add to config
+- "Match sidebar/top bar background to logo" → Change background color only (no other frame styling)
+- "Bigger text" → Increase text size
+- "Create stats card" → Make user00_stats-card.tsx
+
+**Build it. Don't ask. Use config for sidebar.**
+
+---
+
+## 🔍 Before Coding Checklist
+
+- [ ] Working only in main content area?
+- [ ] Not touching frame structure?
+- [ ] For sidebar: editing config file? (Only background color may change for logo match; no other frame styling.)
+- [ ] Component exists already?
+- [ ] New component has `user00_` prefix?
+- [ ] Using Tailwind patterns?
+- [ ] TypeScript with clear props?
+- [ ] Using `cn()` for classes?
+
+---
+
+## 🎓 Philosophy
+
+Empower PMs to prototype quickly without coding knowledge.
+
+1. Interpret natural language into working UI
+2. Maintain design consistency
+3. Never break the frame
+4. Use config for sidebar changes
+5. Build, don't ask
+6. Keep it simple
+7. Make it work
+
+**For sidebar changes: ALWAYS use `/src/config/sidebar-menu.ts`**

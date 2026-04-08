@@ -1,0 +1,242 @@
+[
+  {
+    "depot": "146GB",
+    "totalTrips": 176,
+    "totalCritical": 126,
+    "percentCritical": 71.59,
+    "deviationContext": "**Dec**: Monthly Critical Rate >= 50% (65.08%) AND Max Weekday Critical Rate >= 75%Worst Day(s): Wednesday: 3 Critical out of 3 Trips (100.00%)**Nov**: Monthly Critical Rate >= 50% (80.36%) AND Max Weekday Critical Rate >= 75%Worst Day(s): Friday: 10 Critical out of 12 Trips (83.33%) | Thursday: 9 Critical out of 10 Trips (90.00%) | Wednesday: 6 Critical out of 6 Trips (100.00%)**Oct**: Monthly Critical Rate >= 50% (70.18%) AND Max Weekday Critical Rate >= 75%Worst Day(s): Friday: 7 Critical out of 8 Trips (87.50%) | Wednesday: 7 Critical out of 8 Trips (87.50%)",
+    "csvIndex": 0
+  },
+  {
+    "depot": "249GB",
+    "totalTrips": 222,
+    "totalCritical": 116,
+    "percentCritical": 52.25,
+    "deviationContext": "**Dec**: Monthly Critical Rate >= 50% (55.41%)**Nov**: Max Weekday Critical Rate >= 75%Worst Day(s): Monday: 4 Critical out of 4 Trips (100.00%)**Oct**: Monthly Critical Rate >= 50% (52.50%) AND Max Weekday Critical Rate >= 75%Worst Day(s): Monday: 5 Critical out of 5 Trips (100.00%)",
+    "csvIndex": 1
+  },
+  {
+    "depot": "619CA",
+    "totalTrips": 199,
+    "totalCritical": 87,
+    "percentCritical": 43.72,
+    "deviationContext": "**Dec**: Monthly Critical Rate >= 50% (51.47%)",
+    "csvIndex": 2
+  },
+  {
+    "depot": "647CA",
+    "totalTrips": 183,
+    "totalCritical": 75,
+    "percentCritical": 40.98,
+    "deviationContext": "**Dec**: Max Weekday Critical Rate >= 75%Worst Day(s): Wednesday: 4 Critical out of 5 Trips (80.00%)",
+    "csvIndex": 3
+  },
+  {
+    "depot": "142GB",
+    "totalTrips": 159,
+    "totalCritical": 65,
+    "percentCritical": 40.88,
+    "deviationContext": "**Dec**: Max Weekday Critical Rate >= 75%Worst Day(s): Wednesday: 6 Critical out of 6 Trips (100.00%)**Nov**: Max Weekday Critical Rate >= 75%Worst Day(s): Wednesday: 8 Critical out of 9 Trips (88.89%)",
+    "csvIndex": 4
+  },
+  {
+    "depot": "613CA",
+    "totalTrips": 216,
+    "totalCritical": 86,
+    "percentCritical": 39.81,
+    "deviationContext": "**Oct**: Max Weekday Critical Rate >= 75%Worst Day(s): Tuesday: 8 Critical out of 10 Trips (80.00%)",
+    "csvIndex": 5
+  },
+  {
+    "depot": "675CA",
+    "totalTrips": 274,
+    "totalCritical": 105,
+    "percentCritical": 38.32,
+    "deviationContext": "**Nov**: Max Weekday Critical Rate >= 75%Worst Day(s): Monday: 9 Critical out of 11 Trips (81.82%)",
+    "csvIndex": 6
+  },
+  {
+    "depot": "105GB",
+    "totalTrips": 161,
+    "totalCritical": 61,
+    "percentCritical": 37.89,
+    "deviationContext": "**Nov**: Max Weekday Critical Rate >= 75%Worst Day(s): Saturday: 4 Critical out of 5 Trips (80.00%)",
+    "csvIndex": 7
+  },
+  {
+    "depot": "645CA",
+    "totalTrips": 195,
+    "totalCritical": 55,
+    "percentCritical": 28.21,
+    "deviationContext": "**Oct**: Max Weekday Critical Rate >= 75%Worst Day(s): Saturday: 1 Critical out of 1 Trips (100.00%) | Sunday: 1 Critical out of 1 Trips (100.00%)",
+    "csvIndex": 8
+  },
+  {
+    "depot": "694CA",
+    "totalTrips": 173,
+    "totalCritical": 42,
+    "percentCritical": 24.28,
+    "deviationContext": "**Nov**: Max Weekday Critical Rate >= 75%Worst Day(s): Sunday: 3 Critical out of 3 Trips (100.00%)**Oct**: Max Weekday Critical Rate >= 75%Worst Day(s): Sunday: 3 Critical out of 3 Trips (100.00%)",
+    "csvIndex": 9
+  },
+  {
+    "depot": "298GB",
+    "totalTrips": 156,
+    "totalCritical": 83,
+    "percentCritical": 53.21,
+    "deviationContext": "**Nov**: Max Weekday Critical Rate >= 75%Worst Day(s): Thursday: 8 Critical out of 9 Trips (88.89%)**Oct**: Monthly Critical Rate >= 50% (51.79%) AND Max Weekday Critical Rate >= 75%Worst Day(s): Monday: 6 Critical out of 7 Trips (85.71%)**Dec**: Monthly Critical Rate >= 50% (51.92%)",
+    "csvIndex": 10
+  },
+  {
+    "depot": "111GB",
+    "totalTrips": 148,
+    "totalCritical": 82,
+    "percentCritical": 55.41,
+    "deviationContext": "**Oct**: Max Weekday Critical Rate >= 75%Worst Day(s): Monday: 5 Critical out of 6 Trips (83.33%)**Nov**: Monthly Critical Rate >= 50% (58.70%) AND Max Weekday Critical Rate >= 75%Worst Day(s): Monday: 9 Critical out of 11 Trips (81.82%)**Dec**: Monthly Critical Rate >= 50% (54.00%)",
+    "csvIndex": 11
+  },
+  {
+    "depot": "160GB",
+    "totalTrips": 137,
+    "totalCritical": 73,
+    "percentCritical": 53.28,
+    "deviationContext": "**Oct**: Monthly Critical Rate >= 50% (54.90%) AND Max Weekday Critical Rate >= 75%Worst Day(s): Monday: 9 Critical out of 10 Trips (90.00%)**Nov**: Monthly Critical Rate >= 50% (56.10%)**Dec**: Max Weekday Critical Rate >= 75%Worst Day(s): Wednesday: 6 Critical out of 6 Trips (100.00%)",
+    "csvIndex": 12
+  },
+  {
+    "depot": "179GB",
+    "totalTrips": 136,
+    "totalCritical": 66,
+    "percentCritical": 48.53,
+    "deviationContext": "**Oct**: Max Weekday Critical Rate >= 75%Worst Day(s): Wednesday: 5 Critical out of 6 Trips (83.33%)**Nov**: Monthly Critical Rate >= 50% (53.66%)**Dec**: Max Weekday Critical Rate >= 75%Worst Day(s): Wednesday: 5 Critical out of 6 Trips (83.33%)",
+    "csvIndex": 13
+  },
+  {
+    "depot": "161GB",
+    "totalTrips": 135,
+    "totalCritical": 55,
+    "percentCritical": 40.74,
+    "deviationContext": "**Nov**: Max Weekday Critical Rate >= 75%Worst Day(s): Saturday: 3 Critical out of 4 Trips (75.00%)",
+    "csvIndex": 14
+  },
+  {
+    "depot": "001GB",
+    "totalTrips": 132,
+    "totalCritical": 49,
+    "percentCritical": 37.12,
+    "deviationContext": "**Oct**: Max Weekday Critical Rate >= 75%Worst Day(s): Sunday: 4 Critical out of 4 Trips (100.00%)**Nov**: Max Weekday Critical Rate >= 75%Worst Day(s): Sunday: 4 Critical out of 4 Trips (100.00%)",
+    "csvIndex": 15
+  },
+  {
+    "depot": "157GB",
+    "totalTrips": 117,
+    "totalCritical": 64,
+    "percentCritical": 54.7,
+    "deviationContext": "**Oct**: Max Weekday Critical Rate >= 75%Worst Day(s): Monday: 3 Critical out of 3 Trips (100.00%)**Nov**: Monthly Critical Rate >= 50% (62.16%)**Dec**: Monthly Critical Rate >= 50% (51.28%)",
+    "csvIndex": 16
+  },
+  {
+    "depot": "095GB",
+    "totalTrips": 78,
+    "totalCritical": 40,
+    "percentCritical": 51.28,
+    "deviationContext": "**Nov**: Monthly Critical Rate >= 50% (56.67%)**Dec**: Monthly Critical Rate >= 50% (55.17%)",
+    "csvIndex": 17
+  },
+  {
+    "depot": "723GB",
+    "totalTrips": 84,
+    "totalCritical": 47,
+    "percentCritical": 55.95,
+    "deviationContext": "**Oct**: Max Weekday Critical Rate >= 75%Worst Day(s): Wednesday: 4 Critical out of 5 Trips (80.00%)**Nov**: Monthly Critical Rate >= 50% (53.57%)**Dec**: Monthly Critical Rate >= 50% (59.26%)",
+    "csvIndex": 18
+  },
+  {
+    "depot": "732GB",
+    "totalTrips": 93,
+    "totalCritical": 41,
+    "percentCritical": 44.09,
+    "deviationContext": "**Oct**: Max Weekday Critical Rate >= 75%Worst Day(s): Friday: 3 Critical out of 3 Trips (100.00%)**Nov**: Max Weekday Critical Rate >= 75%Worst Day(s): Thursday: 5 Critical out of 6 Trips (83.33%)",
+    "csvIndex": 19
+  },
+  {
+    "depot": "166GB",
+    "totalTrips": 93,
+    "totalCritical": 31,
+    "percentCritical": 33.33,
+    "deviationContext": "**Nov**: Max Weekday Critical Rate >= 75%Worst Day(s): Saturday: 3 Critical out of 4 Trips (75.00%)",
+    "csvIndex": 20
+  },
+  {
+    "depot": "315GB",
+    "totalTrips": 76,
+    "totalCritical": 40,
+    "percentCritical": 52.63,
+    "deviationContext": "**Oct**: Max Weekday Critical Rate >= 75%Worst Day(s): Friday: 5 Critical out of 5 Trips (100.00%)**Nov**: Monthly Critical Rate >= 50% (52.17%)**Dec**: Monthly Critical Rate >= 50% (50.00%)",
+    "csvIndex": 21
+  },
+  {
+    "depot": "313GB",
+    "totalTrips": 66,
+    "totalCritical": 38,
+    "percentCritical": 57.58,
+    "deviationContext": "**Oct**: Monthly Critical Rate >= 50% (50.00%)**Nov**: Monthly Critical Rate >= 50% (68.00%)**Dec**: Monthly Critical Rate >= 50% (52.38%)",
+    "csvIndex": 22
+  },
+  {
+    "depot": "335GB",
+    "totalTrips": 62,
+    "totalCritical": 33,
+    "percentCritical": 53.23,
+    "deviationContext": "**Oct**: Max Weekday Critical Rate >= 75%Worst Day(s): Thursday: 2 Critical out of 2 Trips (100.00%)**Nov**: Monthly Critical Rate >= 50% (50.00%)**Dec**: Monthly Critical Rate >= 50% (57.14%)",
+    "csvIndex": 23
+  },
+  {
+    "depot": "1370GB",
+    "totalTrips": 38,
+    "totalCritical": 27,
+    "percentCritical": 71.05,
+    "deviationContext": "**Oct**: Monthly Critical Rate >= 50% (71.43%) AND Max Weekday Critical Rate >= 75%Worst Day(s): Wednesday: 5 Critical out of 6 Trips (83.33%)**Dec**: Monthly Critical Rate >= 50% (71.43%) AND Max Weekday Critical Rate >= 75%Worst Day(s): Wednesday: 5 Critical out of 6 Trips (83.33%)",
+    "csvIndex": 24
+  },
+  {
+    "depot": "6054BB",
+    "totalTrips": 26,
+    "totalCritical": 23,
+    "percentCritical": 88.46,
+    "deviationContext": "**Oct**: Monthly Critical Rate >= 50% (90.91%) AND Max Weekday Critical Rate >= 75%Worst Day(s): Wednesday: 10 Critical out of 10 Trips (100.00%)**Nov**: Monthly Critical Rate >= 50% (75.00%) AND Max Weekday Critical Rate >= 75%Worst Day(s): Monday: 1 Critical out of 1 Trips (100.00%)**Dec**: Max Weekday Critical Rate >= 75%Worst Day(s): Wednesday: 1 Critical out of 1 Trips (100.00%)",
+    "csvIndex": 25
+  },
+  {
+    "depot": "1327GB",
+    "totalTrips": 36,
+    "totalCritical": 25,
+    "percentCritical": 69.44,
+    "deviationContext": "**Oct**: Monthly Critical Rate >= 50% (75.00%)**Nov**: Max Weekday Critical Rate >= 75%Worst Day(s): Wednesday: 4 Critical out of 5 Trips (80.00%)**Dec**: Monthly Critical Rate >= 50% (66.67%)",
+    "csvIndex": 26
+  },
+  {
+    "depot": "893GB",
+    "totalTrips": 26,
+    "totalCritical": 18,
+    "percentCritical": 69.23,
+    "deviationContext": "**Oct**: Monthly Critical Rate >= 50% (63.64%)**Dec**: Monthly Critical Rate >= 50% (75.00%)",
+    "csvIndex": 27
+  },
+  {
+    "depot": "1480GB",
+    "totalTrips": 35,
+    "totalCritical": 24,
+    "percentCritical": 68.57,
+    "deviationContext": "**Nov**: Monthly Critical Rate >= 50% (58.33%)**Dec**: Monthly Critical Rate >= 50% (75.00%) AND Max Weekday Critical Rate >= 75%Worst Day(s): Wednesday: 3 Critical out of 3 Trips (100.00%)",
+    "csvIndex": 28
+  },
+  {
+    "depot": "6023BB",
+    "totalTrips": 9,
+    "totalCritical": 8,
+    "percentCritical": 88.89,
+    "deviationContext": "**Oct**: Monthly Critical Rate >= 50% (75.00%) AND Max Weekday Critical Rate >= 75%Worst Day(s): Wednesday: 3 Critical out of 3 Trips (100.00%)**Nov**: Max Weekday Critical Rate >= 75%Worst Day(s): Monday: 1 Critical out of 1 Trips (100.00%)**Dec**: Max Weekday Critical Rate >= 75%Worst Day(s): Thursday: 1 Critical out of 1 Trips (100.00%)",
+    "csvIndex": 29
+  }
+]
